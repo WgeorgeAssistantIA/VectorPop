@@ -627,6 +627,7 @@ export const posts: BlogPost[] = [
         type: "p",
         text: "Related reading: the opposite problem, when a trace adds specks instead of losing detail, is covered in [how to fix tiny shapes and artifacts in an SVG](/vectofix/blog/how-to-fix-tiny-shapes-and-artifacts-in-an-svg).",
       },
+      { type: "p", text: "Related reading: how small a dot, hole or stroke must be before it disappears, with measurements, is covered in [why small details disappear when you convert PNG to SVG](/vectofix/blog/why-small-details-disappear-when-you-convert-png-to-svg)." },
     ],
   }),
 
@@ -1067,6 +1068,7 @@ export const posts: BlogPost[] = [
         type: "p",
         text: "À lire aussi : le problème inverse, quand la vectorisation ajoute des taches au lieu d'en perdre, est traité dans [comment corriger les petites formes et les artefacts dans un SVG](/vectofix/blog/corriger-les-petites-formes-et-artefacts-dans-un-svg).",
       },
+      { type: "p", text: "À lire aussi : pour savoir à partir de quelle taille un point, un trou ou un trait disparaît, avec des mesures, lisez [pourquoi les petits détails disparaissent quand on convertit un PNG en SVG](/vectofix/blog/pourquoi-les-petits-details-disparaissent-en-convertissant-png-en-svg)." },
     ],
   }),
 

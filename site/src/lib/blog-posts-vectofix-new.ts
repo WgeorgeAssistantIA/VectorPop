@@ -2406,6 +2406,7 @@ export const vectofixNewPosts: BlogPost[] = [
         type: "p",
         text: "For embroidery, these tiny shapes cost even more than in cutting: a thread cannot fill a shape narrower than itself. We measured it in [preparing an SVG for embroidery](/vectofix/blog/preparing-an-svg-for-embroidery-avoiding-micro-shapes)."
       },
+      { type: "p", text: "The opposite problem, when the filter removes real details (dots, small holes), is measured in [why small details disappear when you convert PNG to SVG](/vectofix/blog/why-small-details-disappear-when-you-convert-png-to-svg)." },
     ],
     faq: [
       {
@@ -2542,6 +2543,7 @@ export const vectofixNewPosts: BlogPost[] = [
         type: "p",
         text: "Pour la broderie, ces petites formes coûtent encore plus cher qu'en découpe : un fil ne peut pas remplir une forme plus étroite que lui. Nous l'avons mesuré dans [préparer un SVG pour la broderie](/vectofix/blog/preparer-un-svg-pour-la-broderie-eviter-les-micro-formes)."
       },
+      { type: "p", text: "Le problème inverse, quand le filtre supprime de vrais détails (points, petits trous), est mesuré dans [pourquoi les petits détails disparaissent quand on convertit un PNG en SVG](/vectofix/blog/pourquoi-les-petits-details-disparaissent-en-convertissant-png-en-svg)." },
     ],
     faq: [
       {
@@ -3994,7 +3996,8 @@ export const vectofixNewPosts: BlogPost[] = [
         type: "p",
         text: "Un petit logo peut donner un bon SVG quand ses formes sont simples. Partez de la source la moins compressée, tracez-la directement en aplats, n'agrandissez que les très petites images, puis réparez ce qui compte. Vous pouvez essayer [VectoFix](/vectofix) avec 3 exports en pleine résolution ; Pro est un achat unique de 39 €. Si vous partez de zéro, [vectoriser un logo PNG pas à pas](/blog/vectoriser-un-logo-png-pas-a-pas) décrit la méthode complète."
       },
-      { type: "p", text: "Pour aller plus loin : si le logo doit finir sur une bâche ou une enseigne, voyez [comment convertir un logo PNG en SVG pour l'impression grand format](/vectofix/blog/convertir-un-logo-png-en-svg-pour-l-impression-grand-format), où nous mesurons l'écart d'un tracé agrandi à 2 mètres." }
+      { type: "p", text: "Pour aller plus loin : si le logo doit finir sur une bâche ou une enseigne, voyez [comment convertir un logo PNG en SVG pour l'impression grand format](/vectofix/blog/convertir-un-logo-png-en-svg-pour-l-impression-grand-format), où nous mesurons l'écart d'un tracé agrandi à 2 mètres." },
+      { type: "p", text: "Pour les très petits éléments (points, trous, traits fins), la règle de taille du filtre parasites est mesurée dans [pourquoi les petits détails disparaissent quand on convertit un PNG en SVG](/vectofix/blog/pourquoi-les-petits-details-disparaissent-en-convertissant-png-en-svg)." },
     ],
     faq: [
       {
@@ -4109,7 +4112,8 @@ export const vectofixNewPosts: BlogPost[] = [
         type: "p",
         text: "A small logo can become a good SVG when its shapes are simple. Start from the least compressed source, trace it directly in flat colours, enlarge only very small images, then repair what matters. You can try [VectoFix](/vectofix/en) with 3 full-resolution exports; Pro is a one-time €39. If you are starting from scratch, [vectorizing a PNG logo step by step](/blog/vectorize-a-png-logo-step-by-step) describes the full method."
       },
-      { type: "p", text: "Going further: if the logo is headed for a banner or a sign, see [how to convert a logo from PNG to SVG for large-format print](/vectofix/blog/how-to-convert-a-logo-from-png-to-svg-for-high-end-print), where we measure how far a trace drifts when enlarged to 2 metres." }
+      { type: "p", text: "Going further: if the logo is headed for a banner or a sign, see [how to convert a logo from PNG to SVG for large-format print](/vectofix/blog/how-to-convert-a-logo-from-png-to-svg-for-high-end-print), where we measure how far a trace drifts when enlarged to 2 metres." },
+      { type: "p", text: "For very small elements (dots, holes, thin strokes), the size rule of the speckle filter is measured in [why small details disappear when you convert PNG to SVG](/vectofix/blog/why-small-details-disappear-when-you-convert-png-to-svg)." },
     ],
     faq: [
       {
@@ -4489,6 +4493,124 @@ export const vectofixNewPosts: BlogPost[] = [
       { q: "Une réparation locale ajoute-t-elle des nœuds ?", a: "Oui, une zone plus fidèle est plus lourde. Surveillez le nombre de nœuds." },
       { q: "Peut-on annuler une réparation ?", a: "Dans VectoFix, oui : annulez n'importe quel coup ou repartez du tracé d'origine." },
       { q: "VectoFix envoie-t-il mon image quelque part ?", a: "Non. Tout fonctionne en local sur votre ordinateur." },
+    ],
+  }),
+
+  make({
+    slug: "why-small-details-disappear-when-you-convert-png-to-svg",
+    title: "Why Small Details Disappear When You Convert PNG to SVG",
+    metaTitle: "Small Details Lost in PNG to SVG: Measured Sizes — VectoFix",
+    description: "Thin strokes, dots, small holes: how small a detail must be before a tracer drops it, what the speckle filter changes (measured from 0 to 12) and how to get them back without redoing everything.",
+    image: {
+      src: "/images/blog/vectofix-small-details-disappear-en.jpg",
+      alt: "A test image with square dots and holes from 2 to 10 pixels: with a direct trace at the default speckle filter (4), the dots and holes of 2, 3 and 4 pixels vanish; after enlarging x3 before tracing, all of them are kept.",
+    },
+    date: "2026-11-30",
+    author: "The VectoFix team",
+    lang: "en",
+    app: "vectofix",
+    content: [
+      { type: "p", text: "Small details disappear because the tracer deliberately discards anything smaller than a threshold, the speckle filter. We measured it: at VectoFix's default setting, a dot or a hole 4 pixels across vanishes, one of 6 pixels stays, and a stroke 2 pixels wide disappears even when it is long. You can avoid it with a larger source, a carefully set filter and local repair." },
+      { type: "p", text: "You converted a logo and the dot of an “i” is gone, or the hole inside an “e” has filled in. This is not random. For the general mechanism of detail loss, read [why your vectorized SVG lost detail](/vectofix/blog/why-your-vectorized-svg-lost-detail). Here we focus on one setting, the small-feature filter, with numbers." },
+      { type: "h2", text: "Why does a tracer throw away things you can see?" },
+      { type: "p", text: "A source image contains noise: compression dust, stray pixels, anti-aliasing. If the tracer turned every speck into a shape, the SVG would hold thousands of useless shapes. VectoFix uses the vtracer engine, which includes a clean-up step: areas smaller than a threshold are removed. In VectoFix this threshold is called “Speckle filter”, from 0 to 20, and defaults to 4. The catch: to the algorithm a real detail and a speck look alike, because both are small." },
+      { type: "h2", text: "How small must a detail be before it disappears?" },
+      { type: "p", text: "We built a clean black-on-white test image of 760 x 260 pixels: strokes 60 pixels long and 2 to 10 pixels wide, square dots 2 to 10 pixels across, and square holes of 2 to 10 pixels inside a 40-pixel black square. We traced it with the Flat preset, changing only the filter, then checked what is left in the SVG (an element counts as kept if at least half of its pixels are still there)." },
+      { type: "ul", items: [
+        "Filter 0: everything is kept, but the SVG holds 25 shapes",
+        "Filter 2: 2-pixel strokes, dots and holes disappear (22 shapes)",
+        "Filter 4, the default: dots and holes of 2, 3 and 4 pixels gone, those of 6 pixels and more stay; 2-pixel strokes gone, 3 pixels and more stay (18 shapes)",
+        "Filter 8: only the 10-pixel dots and holes survive (14 shapes)",
+        "Filter 12: no dot or hole survives, even at 10 pixels (12 shapes); strokes of 3 pixels and more stay",
+      ] },
+      { type: "p", text: "For square dots and holes the observed rule is simple: an element whose side is less than or equal to the filter value disappears. For strokes it is less obvious: a 2-pixel-wide stroke disappears as soon as the filter is 2, although it is 60 pixels long. This rule comes from a synthetic image with right angles; on a real logo with curves and anti-aliasing, allow a margin rather than an exact value." },
+      { type: "h2", text: "Which details are most at risk?" },
+      { type: "ul", items: [
+        "Dots: the dot of an “i”, punctuation, small bullets",
+        "Small counters, meaning the holes inside letters such as “a”, “e” or “o”, which fill in",
+        "Thin strokes, especially 2 pixels wide or less in the source",
+      ] },
+      { type: "p", text: "Fine gaps between two shapes and shades that turn into a flat colour depend on other settings (Colours, Colour merging) that we did not measure here." },
+      { type: "h2", text: "How do you prevent the loss before tracing?" },
+      { type: "p", text: "The filter counts pixels of the traced image: the more pixels describe a detail, the more it clears the threshold. On our test image, enlarging the source three times before tracing, with the filter at 4, kept every element, down to the 2-pixel dots and holes (25 shapes). Three tips follow." },
+      { type: "ul", items: [
+        "Start from the largest version of the image you have: a clean PNG beats a heavily compressed JPG",
+        "If you must enlarge, do it before tracing. Be careful: on a noisy or compressed source, enlarging can also create stray shapes. In our measurement on low-resolution logos, enlarging x3 helped at 64 pixels but added shapes and made the result worse at 400 pixels, as detailed in [how to vectorize a low-resolution logo without losing details](/vectofix/blog/how-to-vectorize-a-low-resolution-logo-without-losing-details)",
+        "Lower the filter only on a clean source",
+      ] },
+      { type: "p", text: "That last point is the trap of filter 0. On a clean source it saves everything (25 shapes against 18 by default in our test). As soon as the source has anti-aliasing or compression fringes, it is the opposite: in our article on [SVG for Cricut](/vectofix/blog/svg-for-cricut-common-vectorization-problems), a demo logo rendered sharp at 600 pixels gave 2,063 shapes at filter 0 against 5 at filter 4. If the excess of tiny shapes is what bothers you, read [how to fix tiny shapes and artifacts in an SVG](/vectofix/blog/how-to-fix-tiny-shapes-and-artifacts-in-an-svg)." },
+      { type: "h2", text: "How do you recover a detail that is already gone?" },
+      { type: "p", text: "Changing the filter to save one dot applies to the whole image: noise comes back everywhere. In VectoFix that change also forces a full re-trace (the “Apply these settings” button, a few seconds). The local approach is safer. You keep the “Damage map” view, which shows in red where the SVG departs from the original, and you hold Space to compare with the original. Then, with the Brush, you paint over the missing detail: the zone is re-traced enlarged, up to three times, which lifts it above the threshold, then merged back into the rest. The full method is in [how to repair a vector trace without re-tracing the entire image](/vectofix/blog/how-to-repair-a-vector-trace-without-re-tracing-the-entire-image) and in [how to fix an SVG after automatic vectorization](/vectofix/blog/how-to-fix-an-svg-after-automatic-vectorization). Each repair adds nodes: watch the node count next to the fidelity score." },
+      { type: "h2", text: "When is it better to accept the loss?" },
+      { type: "p", text: "Some details are not worth keeping: the grain of a scan, a dust speck, an anti-aliasing fringe. The rule: keep what carries meaning (letters, dots, logo features) and let the rest go. If the image is a photo with delicate texture, ask whether vector is the right format; our article on [why a PNG conversion does not look like the original](/vectofix/blog/why-png-to-svg-conversion-doesnt-look-like-the-original) discusses the limits." },
+      { type: "h2", text: "Conclusion: set the filter with a number in mind, repair the exceptions" },
+      { type: "p", text: "The filter protects you from noise but cannot tell a dot from a speck: in our measurements, the default of 4 removes elements of 4 pixels and less. Start from a larger source, lower the filter only on a clean source and repair the exceptions locally. You can try VectoFix with 3 full-resolution exports; Pro is a one-time €39. To discover the tool, read the [introduction to VectoFix](/vectofix/blog/introducing-vectofix)." },
+    ],
+    faq: [
+      { q: "Why did the thin lines in my logo disappear?", a: "They fell below the speckle filter threshold. In our test with the default (4), a stroke 2 pixels wide vanishes while a 3-pixel stroke stays." },
+      { q: "Should I set the speckle filter to 0?", a: "Only on a clean source. As soon as there is anti-aliasing or compression, every fringe becomes a shape: 2,063 shapes against 5 on a demo logo in one of our tests." },
+      { q: "Does a bigger source image help?", a: "Yes: more pixels describe a detail, so it clears the threshold. On a noisy source, though, enlarging can add stray shapes." },
+      { q: "Can I keep fine details without making the whole file heavier?", a: "Yes, by repairing only the zones that need it instead of lowering the filter everywhere. Each repair adds nodes, so keep an eye on them." },
+      { q: "Does VectoFix send my image anywhere?", a: "No. It reads your image and produces a separate SVG, locally on your computer." },
+    ],
+  }),
+
+  make({
+    slug: "pourquoi-les-petits-details-disparaissent-en-convertissant-png-en-svg",
+    title: "Pourquoi les petits détails disparaissent quand on convertit un PNG en SVG",
+    metaTitle: "Petits détails perdus en PNG vers SVG : taille mesurée — VectoFix",
+    description: "Traits fins, points, petits trous : à partir de quelle taille un vectoriseur les supprime, ce que change le filtre parasites (mesuré de 0 à 12) et comment les récupérer sans tout refaire.",
+    image: {
+      src: "/images/blog/vectofix-petits-details-disparaissent-fr.jpg",
+      alt: "Une image de test avec des points et des trous carrés de 2 à 10 pixels : au tracé direct avec le filtre parasites par défaut (4), les points et trous de 2, 3 et 4 pixels disparaissent ; après agrandissement x3 avant le tracé, tous sont conservés.",
+    },
+    date: "2026-11-30",
+    author: "L'équipe VectoFix",
+    lang: "fr",
+    app: "vectofix",
+    content: [
+      { type: "p", text: "Les petits détails disparaissent parce que le vectoriseur écarte volontairement tout ce qui est plus petit qu'un seuil, le « filtre parasites ». Nous l'avons mesuré : avec le réglage par défaut de VectoFix, un point ou un trou de 4 pixels de côté disparaît, un de 6 pixels reste, et un trait de 2 pixels de large s'efface même s'il est long. On l'évite avec une source plus grande, un filtre réglé avec soin et une réparation locale." },
+      { type: "p", text: "Vous avez converti un logo et le point d'un « i » a disparu, ou le trou d'un « e » s'est bouché. Ce n'est pas aléatoire. Pour le mécanisme général de la perte de détail, lisez [pourquoi votre SVG vectorisé a perdu du détail](/vectofix/blog/pourquoi-votre-svg-vectorise-a-perdu-du-detail). Ici, nous nous concentrons sur un seul réglage, le filtre des petits éléments, avec des chiffres." },
+      { type: "h2", text: "Pourquoi un vectoriseur jette-t-il des éléments qu'on voit à l'œil nu ?" },
+      { type: "p", text: "Une image source contient du bruit : poussière de compression, pixels isolés, crénelage. Si le vectoriseur transformait chaque tache en forme, le SVG contiendrait des milliers de formes inutiles. VectoFix s'appuie sur le moteur vtracer, qui comporte une étape de nettoyage : les zones plus petites qu'un seuil sont supprimées. Dans VectoFix, ce seuil s'appelle « Filtre parasites », de 0 à 20, et vaut 4 par défaut. Le problème : pour l'algorithme, un vrai détail et une poussière se ressemblent, car les deux sont petits." },
+      { type: "h2", text: "À partir de quelle taille un détail disparaît-il ?" },
+      { type: "p", text: "Nous avons construit une image de test propre, noire sur blanc, de 760 x 260 pixels : des traits de 60 pixels de long et de 2 à 10 pixels de large, des points carrés de 2 à 10 pixels de côté, et des trous carrés de 2 à 10 pixels dans un carré noir de 40 pixels. Nous l'avons tracée avec le préréglage Aplats en changeant seulement le filtre, puis nous avons regardé ce qui reste dans le SVG (un élément est jugé conservé si la moitié au moins de ses pixels est encore là)." },
+      { type: "ul", items: [
+        "Filtre 0 : tout est conservé, mais le SVG compte 25 formes",
+        "Filtre 2 : les traits de 2 pixels et les points et trous de 2 pixels disparaissent (22 formes)",
+        "Filtre 4, le défaut : points et trous de 2, 3 et 4 pixels disparus, ceux de 6 pixels et plus restent ; traits de 2 pixels disparus, ceux de 3 pixels et plus restent (18 formes)",
+        "Filtre 8 : seuls les points et trous de 10 pixels survivent (14 formes)",
+        "Filtre 12 : aucun point ni trou, même de 10 pixels, ne survit (12 formes) ; les traits de 3 pixels et plus restent",
+      ] },
+      { type: "p", text: "Pour les points et les trous carrés, la règle observée est simple : un élément dont le côté est inférieur ou égal à la valeur du filtre disparaît. Pour les traits, c'est moins évident : un trait de 2 pixels de large disparaît dès que le filtre vaut 2, bien qu'il mesure 60 pixels de long. Cette règle vient d'une image synthétique à angles droits ; sur un vrai logo aux courbes et au crénelage, comptez avec une marge, pas avec une valeur exacte." },
+      { type: "h2", text: "Quels détails sont les plus exposés ?" },
+      { type: "ul", items: [
+        "Les points : le point d'un « i », les points de ponctuation, les petites puces",
+        "Les petites contreformes, c'est-à-dire les trous à l'intérieur des lettres comme « a », « e » ou « o », qui se bouchent",
+        "Les traits fins, surtout ceux de 2 pixels de large ou moins sur la source",
+      ] },
+      { type: "p", text: "Les écarts fins entre deux formes et les nuances qui deviennent un aplat dépendent d'autres réglages (Couleurs, Fusion des teintes) que nous n'avons pas mesurés ici." },
+      { type: "h2", text: "Comment éviter la perte avant de vectoriser ?" },
+      { type: "p", text: "Le filtre compte en pixels de l'image tracée : plus le détail est décrit par de nombreux pixels, plus il passe au-dessus du seuil. Sur notre image de test, agrandir la source trois fois avant le tracé, avec le filtre à 4, a conservé tous les éléments, jusqu'aux points et trous de 2 pixels (25 formes). Trois conseils en découlent." },
+      { type: "ul", items: [
+        "Partez de la plus grande version de l'image dont vous disposez : un PNG propre vaut mieux qu'un JPG très compressé",
+        "Si vous devez agrandir, faites-le avant le tracé. Attention : sur une source bruitée ou compressée, l'agrandissement peut aussi faire apparaître des formes parasites. Dans notre mesure sur les logos basse résolution, agrandir x3 a aidé à 64 pixels mais a ajouté des formes et dégradé le résultat à 400 pixels, comme détaillé dans [vectoriser un logo basse résolution sans perdre les détails](/vectofix/blog/vectoriser-un-logo-basse-resolution-sans-perdre-les-details)",
+        "Ne baissez le filtre que sur une source propre",
+      ] },
+      { type: "p", text: "Ce dernier point est le piège du filtre à 0. Sur une source propre, il sauve tout (25 formes contre 18 par défaut dans notre test). Dès que la source a des franges de crénelage ou de compression, c'est l'inverse : dans notre article sur le [SVG pour Cricut](/vectofix/blog/svg-pour-cricut-problemes-de-vectorisation-courants), un logo de démo rendu net à 600 pixels donnait 2 063 formes à filtre 0 contre 5 à filtre 4. Si c'est l'excès de petites formes qui vous gêne, lisez [corriger les petites formes et artefacts dans un SVG](/vectofix/blog/corriger-les-petites-formes-et-artefacts-dans-un-svg)." },
+      { type: "h2", text: "Comment récupérer un détail déjà perdu ?" },
+      { type: "p", text: "Changer le filtre pour sauver un point vaut pour toute l'image : le bruit revient partout. Dans VectoFix, ce changement impose en plus de tout retracer (bouton « Appliquer ces réglages », plusieurs secondes). L'approche locale est plus sûre. Vous gardez la vue « Carte des dégradations », qui montre en rouge où le SVG s'écarte de l'original, et vous maintenez Espace pour comparer avec l'original. Puis, avec le Pinceau, vous peignez sur le détail manquant : la zone est retracée agrandie, jusqu'à trois fois, ce qui la fait passer au-dessus du seuil, puis fusionnée au reste. La méthode complète est dans [réparer un tracé vectoriel sans retracer toute l'image](/vectofix/blog/reparer-un-trace-vectoriel-sans-retracer-toute-l-image) et dans [corriger un SVG après une vectorisation automatique](/vectofix/blog/corriger-un-svg-apres-vectorisation-automatique). Chaque réparation ajoute des nœuds : regardez leur nombre à côté du score de fidélité." },
+      { type: "h2", text: "Quand vaut-il mieux accepter la perte ?" },
+      { type: "p", text: "Certains détails ne valent pas d'être gardés : le grain d'un scan, une poussière, une frange de crénelage. La règle : gardez ce qui porte du sens (lettres, points, éléments du logo) et laissez le reste. Si l'image est une photo à la texture délicate, demandez-vous si le vectoriel est le bon format ; notre article sur [pourquoi une conversion PNG ne ressemble pas à l'original](/vectofix/blog/pourquoi-conversion-png-svg-ne-ressemble-pas-a-l-original) en discute les limites." },
+      { type: "h2", text: "Conclusion : régler le filtre avec une valeur en tête, réparer les exceptions" },
+      { type: "p", text: "Le filtre protège du bruit mais ne distingue pas un point d'une poussière : sur nos mesures, le défaut de 4 supprime les éléments de 4 pixels et moins. Partez d'une source plus grande, ne baissez le filtre que sur une source propre et réparez les exceptions localement. Vous pouvez essayer VectoFix avec 3 exports en pleine résolution ; Pro est un achat unique de 39 €. Pour découvrir l'outil, lisez la [présentation de VectoFix](/vectofix/blog/presentation-vectofix)." },
+    ],
+    faq: [
+      { q: "Pourquoi les lignes fines de mon logo ont-elles disparu ?", a: "Elles sont passées sous le seuil du filtre parasites. Dans notre test avec le défaut (4), un trait de 2 pixels de large disparaît, un trait de 3 pixels reste." },
+      { q: "Faut-il baisser le filtre parasites à 0 ?", a: "Seulement sur une source propre. Dès qu'il y a du crénelage ou de la compression, chaque frange devient une forme : 2 063 formes contre 5 sur un logo de démo dans un de nos tests." },
+      { q: "Une image source plus grande aide-t-elle ?", a: "Oui : plus de pixels décrivent un détail, donc il passe au-dessus du seuil. Sur une source bruitée, l'agrandissement peut toutefois ajouter des formes parasites." },
+      { q: "Peut-on garder les détails fins sans alourdir tout le fichier ?", a: "Oui, en réparant seulement les zones qui le demandent au lieu de baisser le filtre partout. Chaque réparation ajoute des nœuds, à surveiller." },
+      { q: "VectoFix envoie-t-il mon image quelque part ?", a: "Non. Il lit votre image et produit un SVG séparé, en local sur votre ordinateur." },
     ],
   }),
 ];
