@@ -347,9 +347,11 @@ function Privacy() {
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4">
           <Link to="/" className="flex items-center gap-2">
             <img
-              src="/vectorpop_logo.png"
-              srcSet="/vectorpop_logo.png 1x, /vectorpop_logo@2x.png 2x"
+              src="/vectorpop_logo_36.png"
+              srcSet="/vectorpop_logo_36.png 1x, /vectorpop_logo_72.png 2x"
               alt="VectorPop"
+              width={36}
+              height={36}
               className="h-9 w-9"
             />
             <span className="text-lg font-semibold tracking-tight">VectorPop</span>

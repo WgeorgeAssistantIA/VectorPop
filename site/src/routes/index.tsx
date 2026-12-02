@@ -641,9 +641,11 @@ function Logo() {
   return (
     <div className="flex items-center gap-2">
       <img
-        src="/vectorpop_logo.png"
-        srcSet="/vectorpop_logo.png 1x, /vectorpop_logo@2x.png 2x"
+        src="/vectorpop_logo_36.png"
+        srcSet="/vectorpop_logo_36.png 1x, /vectorpop_logo_72.png 2x"
         alt="VectorPop"
+        width={36}
+        height={36}
         className="h-9 w-9"
       />
       <span className="text-lg font-semibold tracking-tight">VectorPop</span>
@@ -732,6 +734,8 @@ function TraceDemo({ lang }: { lang: Lang }) {
         {/* AVANT : le PNG basse definition, agrandi sans lissage */}
         <img
           src="/demo/logo-raster.png"
+          width={28}
+          height={28}
           alt=""
           aria-hidden="true"
           draggable={false}
@@ -743,6 +747,8 @@ function TraceDemo({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-card" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
           <img
             src="/demo/logo-vector.svg"
+            width={512}
+            height={512}
             alt={c.after}
             draggable={false}
             className="absolute inset-[12%] h-[76%] w-[76%]"
@@ -1052,7 +1058,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
               <video
                 key={lang}
                 controls
-                preload="metadata"
+                preload="none"
                 poster="/vectorpop-demo-poster.jpg"
                 className="aspect-video w-full"
               >
