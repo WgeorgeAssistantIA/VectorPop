@@ -133,6 +133,7 @@ export const posts: BlogPost[] = [
         type: "p",
         text: "Vectorization is not limited to logos. Our [complete guide to vectorizing an image](/blog/how-to-vectorize-an-image-complete-guide) covers the four methods and the settings that matter, and if your source is a JPG, read how to [convert a JPG to SVG](/blog/convert-jpg-to-svg). Wondering why your printer insists on vector? See [why printers ask for a vector file](/blog/why-printers-ask-for-vector-files). A confidential logo? See how to [vectorize a logo without uploading it to the internet](/blog/vectorize-without-uploading-to-the-internet). And if your logo turns blurry as soon as you enlarge it, read [why a logo gets blurry when enlarged](/blog/blurry-logo-when-enlarged). Ready to do it? Follow our tutorial to [vectorize a PNG logo step by step](/blog/vectorize-a-png-logo-step-by-step), with the exact settings to use.",
       },
+      { type: "p", text: "Going further: the whole conversion in five ordered steps, with measured results on four types of image, is in [PNG to SVG: the complete method](/blog/png-to-svg-complete-method)." },
     ],
   }),
   make({
@@ -347,6 +348,7 @@ export const posts: BlogPost[] = [
         type: "p",
         text: "La vectorisation ne se limite pas aux logos. Notre [guide complet pour vectoriser une image](/blog/comment-vectoriser-une-image-guide-complet) détaille les quatre méthodes et les réglages qui comptent, et si votre source est un JPG, voyez comment [convertir un JPG en SVG](/blog/convertir-jpg-en-svg). Vous vous demandez pourquoi votre imprimeur insiste ? Lisez [pourquoi les imprimeurs demandent un fichier vectoriel](/blog/pourquoi-imprimeurs-demandent-fichier-vectoriel). Un logo confidentiel ? Voyez comment [vectoriser un logo sans l'envoyer sur Internet](/blog/vectoriser-sans-envoyer-sur-internet). Et si votre logo devient flou dès qu'on l'agrandit, lisez [pourquoi un logo devient flou à l'agrandissement](/blog/logo-flou-a-l-agrandissement). Prêt à vous lancer ? Suivez notre tutoriel pour [vectoriser un logo PNG pas à pas](/blog/vectoriser-un-logo-png-pas-a-pas), avec les réglages exacts à utiliser.",
       },
+      { type: "p", text: "Pour aller plus loin : toute la conversion en cinq étapes ordonnées, avec des mesures sur quatre types d'image, est dans [PNG vers SVG : la méthode complète](/blog/png-vers-svg-methode-complete)." },
     ],
   }),
   make({

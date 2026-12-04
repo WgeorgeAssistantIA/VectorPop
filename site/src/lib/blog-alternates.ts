@@ -18,6 +18,8 @@ const PAIRS: Array<[string, string]> = [
   ["how-to-convert-a-png-logo-to-svg", "convertir-logo-png-en-svg"],
   ["svg-vs-png-when-to-use-which", "svg-vs-png-lequel-choisir"],
   ["vectorpop-now-available-on-android", "vectorpop-disponible-sur-android"],
+  ["png-to-svg-complete-method", "png-vers-svg-methode-complete"],
+  ["logo-for-a-stamp", "logo-pour-tampon"],
 ];
 
 const BASE = "https://www.vectorpop.fr/blog/";

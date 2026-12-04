@@ -154,6 +154,7 @@ export const seoEnDrafts: Draft[] = [
         text: "Got a logo to convert right now? [Try VectorPop for free](/): the first 5 SVG exports are included and everything happens on your machine.",
       },
       { type: "p", text: "Still torn between a web service and software? Our comparison of [online and offline vectorizing on your computer](/blog/vectorize-online-or-on-your-computer) goes through the criteria case by case." },
+      { type: "p", text: "Going further: the whole conversion in five ordered steps, with measured results on four types of image, is in [PNG to SVG: the complete method](/blog/png-to-svg-complete-method)." },
     ],
     faq: [
       {
@@ -321,6 +322,7 @@ export const seoEnDrafts: Draft[] = [
         type: "p",
         text: "Ready to act? [Download VectorPop](/): 5 free SVG exports, a live preview and no file sent over the internet. If your printer asks for something specific, also read [why printers ask for vector files](/blog/why-printers-ask-for-vector-files).",
       },
+      { type: "p", text: "Going further: the whole conversion in five ordered steps, with measured results on four types of image, is in [PNG to SVG: the complete method](/blog/png-to-svg-complete-method)." },
     ],
     faq: [
       {
@@ -857,6 +859,7 @@ export const seoEnDrafts: Draft[] = [
       { type: "p", text: "Is your logo headed for a cutting machine? The vinyl-specific settings (number of colors, stacked layers, small pieces) are in [logo for vinyl cutting with a Cricut](/blog/logo-for-vinyl-cutting-cricut)." },
       { type: "p", text: "Does your logo have a white background to remove? The 'Remove background' option, its tolerance and its trap (white you want to keep inside the logo disappears too) are covered in [remove the white background from a logo](/blog/remove-the-white-background-from-a-logo)." },
       { type: "p", text: "Going further: if the file is headed for a banner or another large format, see [logo for a banner or large format: preparing the file](/blog/logo-for-a-large-format-banner)." },
+      { type: "p", text: "Going further: the whole conversion in five ordered steps, with measured results on four types of image, is in [PNG to SVG: the complete method](/blog/png-to-svg-complete-method)." },
     ],
     faq: [
       {
@@ -1330,6 +1333,7 @@ export const seoEnDrafts: Draft[] = [
       { type: "p", text: "That leaves sending it. VectorPop exports SVG (5 free exports in total on a recent install, then €39 once for the Pro version) and, with Pro, a vector PDF; it produces neither EPS nor AI. On SVG export it asks for the file size (long side): give the one the maker expects. Also ask them which format they accept, the minimum text size and the minimum stroke thickness: their figures count, not ours." },
       { type: "h2", text: "Conclusion" },
       { type: "p", text: "A good stamp file boils down to three checks: ink dark enough to clear the 128 threshold, strokes and text big enough at real size, and a trace verified on screen, rings included. If the same logo must also serve for embroidery or vinyl cutting, the constraints are close but not identical: see [logo for embroidery](/blog/logo-for-embroidery) and [logo for vinyl cutting](/blog/logo-for-vinyl-cutting-cricut). [VectorPop](/) does this tracing on your computer, without sending the logo online, as explained in [vectorize without uploading to the internet](/blog/vectorize-without-uploading-to-the-internet)." },
+      { type: "p", text: "Going further: the whole conversion in five ordered steps, with measured results on four types of image, is in [PNG to SVG: the complete method](/blog/png-to-svg-complete-method)." },
     ],
     faq: [
       { q: "Which preset should I choose for a stamp?", a: "‘Black & white / line art’, which converts the image to two colours before tracing. If the logo contains colours or greys, the result depends on their lightness: a grey lighter than 128 out of 255 disappears." },
@@ -1337,6 +1341,64 @@ export const seoEnDrafts: Draft[] = [
       { q: "Do gradients work on a stamp?", a: "No: an area is inked or it is not. The threshold reduces each pixel to black or white; check the result with ‘Compare’." },
       { q: "What is the minimum text size for a stamp?", a: "It depends on the maker, who must be asked. In our test on a 600-pixel image, text under 12 pixels of type size (2% of the width) breaks down; a larger source helps." },
       { q: "Which format should I send to the maker?", a: "The one they accept. VectorPop exports SVG (free up to 5 exports in total) and a vector PDF with the Pro version; it produces neither EPS nor AI." },
+    ],
+  },
+  {
+    slug: "png-to-svg-complete-method",
+    title: "PNG to SVG: The Complete Method, From Image to Clean File",
+    metaTitle: "PNG to SVG: The Complete Method for a Clean File — VectorPop",
+    description: "How to turn a PNG into a usable SVG: which images convert well, the five steps (source, preset, settings, background, check), and what we measured on four types of image.",
+    image: {
+      src: "/images/blog/vectorpop-png-to-svg-en.jpg",
+      alt: "Table of measured results: four PNG images (logo, line drawing, icon, photo) vectorized with VectorPop, with file size before and after and number of paths",
+    },
+    date: "2026-12-04",
+    author: "VectorPop Team",
+    lang: "en",
+    content: [
+      { type: "p", text: "To turn a PNG into a clean SVG, follow five steps: start from the best source you have, pick the preset that matches the kind of image, adjust the colours and the noise filter, deal with the background, then check the result against the original before exporting. The SVG you get is a redrawn approximation of the PNG: excellent for logos, icons and flat drawings, disappointing for photos." },
+      { type: "p", text: "This article is the method, in order. If you want the principles first, read [the complete guide to vectorizing an image](/blog/how-to-vectorize-an-image-complete-guide); if you only have a logo, [vectorize a PNG logo step by step](/blog/vectorize-a-png-logo-step-by-step) goes deeper on that case. Here we start with a question the guides skip: which PNGs are worth converting at all? To answer it, we ran four kinds of image through VectorPop and measured the result." },
+      { type: "h2", text: "Which PNG images convert well to SVG?" },
+      { type: "p", text: "On 4 December 2026 we vectorized four sources with each of the three presets of VectorPop, on a regular PC: a flat three-colour logo (600 px, 19.7 KB), a black line drawing with a ring, a zigzag and some text (600 px, 8.9 KB), a two-colour app icon (256 px, 1.4 KB) and a photographic wallpaper supplied with Windows, reduced to 1,000 px (463 KB). For each result we measured the SVG weight, the number of shapes (paths) and the average gap with the source, from 0 (identical) to 255, once the SVG is redrawn at the source size." },
+      { type: "ul", items: [
+        "Flat logo, ‘Flat logo (color)’ preset: 18.7 KB, 4 paths, 3 colours, gap of 0.4. It is the case where the conversion is almost invisible.",
+        "Line drawing, ‘Black & white / line art’ preset: 13.7 KB, 5 paths, a single colour, gap of 2.4. The ‘Flat logo’ preset found 3 colours instead of one, because the grey edge pixels of the PNG count as colours.",
+        "Small icon: the SVG is 5.4 KB, nearly four times heavier than the 1.4 KB PNG, with 3 paths. A vector file is not always lighter than the image it comes from.",
+        "Photo: 564 KB and 494 paths with ‘Flat logo’ (274 colours), 782 KB and 935 paths with ‘Detailed color logo’ (580 colours), and a gap of 7.7 and 6.9, the highest of all. The SVG is heavier than the 463 KB PNG and looks like a poster.",
+      ] },
+      { type: "p", text: "The rule is simple: an image made of areas of flat colour and clean edges converts well; an image made of gradients, textures and photographic noise does not, whatever the tool. For a photo you want to keep, keep the PNG or JPG. If it is a JPG you have, see [convert JPG to SVG](/blog/convert-jpg-to-svg)." },
+      { type: "h2", text: "How should you prepare the source before converting?" },
+      { type: "p", text: "Everything downstream depends on the source, so spend a minute on it. Take the largest and least compressed version you can find: a clean PNG gives clean edges, whereas a JPG enlarged from a thumbnail gives blotchy shapes, and no setting repairs that. If the logo only exists as a tiny file, [why a logo gets blurry when enlarged](/blog/blurry-logo-when-enlarged) explains what you can and cannot expect." },
+      { type: "p", text: "Then crop the image to what you need, with the ‘Crop selection’ button: a frame, a shadow or a stray corner of the screenshot would otherwise be traced too. VectorPop also lets you drop the image straight on the window or paste it from the clipboard." },
+      { type: "h2", text: "Step 1: which preset should you choose?" },
+      { type: "p", text: "VectorPop offers three presets, and the choice is the most important decision of the method. ‘Flat logo (color)’ suits logos, icons and badges made of flat colours. ‘Detailed color logo’ keeps more nuances for an illustration, at the cost of more shapes. ‘Black & white / line art’ turns the image into two tones before tracing: it is made for drawings, signatures and stamps." },
+      { type: "p", text: "Do not use the last one on a colour logo unless you want a silhouette: in our test, the logo traced in black and white became a single shape with a gap of 121 out of 255, because each pixel is forced to black or white. The same preset on the line drawing gave the best result of the table. On the live preview you see the effect of a preset immediately, so trying the three costs a few seconds." },
+      { type: "h2", text: "Step 2: which settings are worth adjusting?" },
+      { type: "p", text: "Start from the preset and touch as few sliders as possible. The four that matter:" },
+      { type: "ul", items: [
+        "Colors: fewer colours give a lighter and cleaner file, too few flatten real nuances. Check that the brand colours stay right.",
+        "Denoise: it removes the small specks that appear with compressed images. Raise it if the SVG contains dust, lower it if it eats small details.",
+        "Merge thresh.: it groups close shades. A JPG with 99 shapes can fall back to its three true colours when this threshold goes up.",
+        "Contrast and Sharpness: they prepare the image before tracing and help with pale or soft sources.",
+      ] },
+      { type: "p", text: "Change one setting at a time and look at the preview. The goal is not the fewest shapes, it is the fewest shapes that still look like the original." },
+      { type: "h2", text: "Step 3: what about the background?" },
+      { type: "p", text: "A PNG often carries a white or coloured background you do not want in the SVG. The ‘Remove background’ option detects a flat background from the four corners and makes it transparent, and ‘Bg tol.’ sets how close to that colour a pixel must be to disappear. It works on a flat background only; a photo or a gradient needs a manual cut-out beforehand. Be careful: the removal is global, so a white area inside the logo can disappear too. The case is detailed in [remove the white background from a logo](/blog/remove-the-white-background-from-a-logo)." },
+      { type: "h2", text: "Step 4: how do you check the result?" },
+      { type: "p", text: "Open ‘Compare’: a before/after slider overlays the original and the SVG. Look at the letters, the corners, the thin strokes and the stray specks, and zoom in on the details. A local flaw (a missing hole, a blob) is quicker to fix by removing a shape with ‘Remove a shape’ than by changing a global setting. For more serious repairs on an existing SVG, VectoFix is the dedicated tool, see [how to fix an SVG after automatic vectorization](/vectofix/blog/how-to-fix-an-svg-after-automatic-vectorization)." },
+      { type: "h2", text: "Step 5: how do you export, and is it free?" },
+      { type: "p", text: "‘Export…’ offers SVG, PNG and PDF. On a recent install, the free version includes 5 SVG exports in total; vector PDF and high-definition PNG belong to the Pro version, which costs €39 once. VectorPop produces neither EPS nor AI. When exporting an SVG it asks for the size, the long side in pixels: choose the one your recipient expects. Then open the file in the software where you will use it, to check that it behaves: that final check catches more problems than any setting." },
+      { type: "h2", text: "Online converter, Inkscape or a local app: does the method change?" },
+      { type: "p", text: "The five steps are the same with any tool that traces: only the names of the settings change. What differs is where the image goes and how much control you get. VectorPop processes the file on your computer, nothing is uploaded (see [vectorize without uploading to the internet](/blog/vectorize-without-uploading-to-the-internet)); online tools send it to a server, which matters for client logos. For a comparison, read [vectorize online or on your computer](/blog/vectorize-online-or-on-your-computer)." },
+      { type: "h2", text: "Conclusion: five steps and one honest limit" },
+      { type: "p", text: "Source, preset, settings, background, check: ten minutes for a logo, and a result you can trust. The limit to remember is the one our measures show: the SVG is a redrawn approximation, great on flat areas, heavy and poster-like on photos. Once you have your file, [SVG or PNG: which to use](/blog/svg-vs-png-when-to-use-which) helps you pick the right format for each use. [VectorPop](/) is free to try, and everything runs on your computer." },
+    ],
+    faq: [
+      { q: "How do I convert a PNG to SVG?", a: "By tracing it: choose the preset that matches the image, adjust colours and noise filter, remove the background if needed, compare with the original and export. A converter does not recover missing detail, it redraws the shapes it finds." },
+      { q: "Is an SVG lighter than a PNG?", a: "Not always. In our test, a 600-pixel logo went from 19.7 KB to 18.7 KB, a 256-pixel icon from 1.4 KB to 5.4 KB, and a 1,000-pixel photo from 463 KB to 564 KB or more." },
+      { q: "Which preset should I choose?", a: "‘Flat logo (color)’ for logos and icons, ‘Detailed color logo’ for illustrations, ‘Black & white / line art’ for drawings, signatures and stamps. On a colour logo, the last one gives a silhouette." },
+      { q: "Can a photo become a good SVG?", a: "Not really. A photo traced to SVG gives hundreds of shapes, a heavier file and a poster look. Keep the photo as PNG or JPG and use SVG for flat artwork." },
+      { q: "How many exports are free in VectorPop?", a: "5 SVG exports in total on a recent install. The Pro version, €39 once, adds vector PDF and high-definition PNG. Images are processed on your computer, not uploaded." },
     ],
   },
 ];
