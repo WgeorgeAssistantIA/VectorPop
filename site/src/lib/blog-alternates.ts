@@ -20,6 +20,7 @@ const PAIRS: Array<[string, string]> = [
   ["vectorpop-now-available-on-android", "vectorpop-disponible-sur-android"],
   ["png-to-svg-complete-method", "png-vers-svg-methode-complete"],
   ["logo-for-a-stamp", "logo-pour-tampon"],
+  ["logo-for-laser-engraving", "logo-pour-gravure-laser"],
 ];
 
 const BASE = "https://www.vectorpop.fr/blog/";
