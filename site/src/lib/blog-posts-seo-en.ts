@@ -1035,7 +1035,8 @@ export const seoEnDrafts: Draft[] = [
       {
         type: "p",
         text: "Ask the questions in this order: can the file leave my computer, how often will I do this again, then what is the budget. If you want an installed solution without going through Illustrator, [try VectorPop for free](/): 5 SVG exports included, local processing on Windows, Linux or Android, and a Pro version at €39 as a one-time payment."
-      }
+      },
+      {"type": "p", "text": "Going further: running an AI vectorizer locally needs an NVIDIA graphics card, which is why most people end up on an online demo. See what we measured in [AI image-to-SVG vs classic vectorization](/blog/ai-image-to-svg-vs-classic-vectorization)."},
     ],
     faq: [
       {
@@ -1395,6 +1396,7 @@ export const seoEnDrafts: Draft[] = [
       { type: "h2", text: "Conclusion: five steps and one honest limit" },
       { type: "p", text: "Source, preset, settings, background, check: ten minutes for a logo, and a result you can trust. The limit to remember is the one our measures show: the SVG is a redrawn approximation, great on flat areas, heavy and poster-like on photos. Once you have your file, [SVG or PNG: which to use](/blog/svg-vs-png-when-to-use-which) helps you pick the right format for each use. [VectorPop](/) is free to try, and everything runs on your computer." },
       {"type": "p", "text": "Going further: if the SVG is headed for a laser machine, see [preparing a logo for laser engraving and cutting](/blog/logo-for-laser-engraving)."},
+      {"type": "p", "text": "Going further: an AI model now redraws images as SVG instead of tracing them. We tested it against tracing on two images in [AI image-to-SVG vs classic vectorization](/blog/ai-image-to-svg-vs-classic-vectorization)."},
     ],
     faq: [
       { q: "How do I convert a PNG to SVG?", a: "By tracing it: choose the preset that matches the image, adjust colours and noise filter, remove the background if needed, compare with the original and export. A converter does not recover missing detail, it redraws the shapes it finds." },
@@ -1447,6 +1449,164 @@ export const seoEnDrafts: Draft[] = [
       {"q": "Why is a shape engraved or cut twice?", "a": "Because colours are written as stacked layers: on our logo, 21% of the surface is covered twice. Delete the background and extra shapes, or use the black-and-white preset."},
       {"q": "Does VectorPop add bridges to stencil letters?", "a": "No. Counters (the holes of B, O, A) are closed contours that drop out when cut: bridges are drawn in a drawing program."},
       {"q": "Does VectorPop export DXF?", "a": "No: SVG, and a vector PDF with the Pro version. Neither DXF nor EPS."},
+    ],
+  },
+  {
+    slug: "ai-image-to-svg-vs-classic-vectorization",
+    title: "AI Image-to-SVG (Baidu Unlimited-SVG) vs Classic Vectorization: What We Measured",
+    metaTitle: "AI Image to SVG vs Classic Tracing: Real Test — VectorPop",
+    description: "Baidu released Unlimited-SVG, an open-source AI that redraws an image as editable SVG. We ran it against a classic tracer on the same images: file size, editability, and what it loses.",
+    image: {
+      "src": "/images/blog/vectorpop-ia-vs-vectorisation-classique.jpg",
+      "alt": "Comparison on two images: original, SVG redrawn by the Unlimited-SVG AI, and SVG traced by VectorPop. The AI file is about 600 bytes; the lettering becomes empty boxes."
+    },
+    date: "2026-12-15",
+    author: "VectorPop Team",
+    lang: "en",
+    content: [
+      {
+        "type": "p",
+        "text": "In early December 2026, Baidu released Unlimited-SVG, an open-source model that takes an image and writes the SVG code that redraws it. We ran it against a classic tracer (the engine behind VectorPop) on the same images. Short version: the AI produces remarkably light, well-organised files, 20 to 30 times smaller than a traced SVG on our four images, but it redraws instead of copying: it can silently lose your lettering and reinvent the composition of a photo. A classic tracer is heavier but follows what is actually on the page."
+      },
+      {
+        "type": "p",
+        "text": "This is a small test, four images, not a benchmark. We say below exactly what we measured and what we did not."
+      },
+      {
+        "type": "h2",
+        "text": "What is Unlimited-SVG, and how is it different from tracing?"
+      },
+      {
+        "type": "p",
+        "text": "Unlimited-SVG comes from Baidu's ERNIE team and is published under the MIT licence, with the code on GitHub and the weights on Hugging Face. Baidu describes a multimodal model with about 0.5 billion active parameters that analyses an image (objects, outlines, colours, how elements relate) and then writes the SVG that rebuilds the scene, with separate layers and grouped shapes."
+      },
+      {
+        "type": "p",
+        "text": "A classic tracer works the other way round. It follows the boundaries between colour areas in the pixels and redraws them as curves. It does not know that a shape is a lightning bolt; it only sees a coloured region. That is why tracing is faithful but anonymous, while the AI approach is semantic but generative. We explain the tracing side in our [complete guide to vectorizing an image](/blog/how-to-vectorize-an-image-complete-guide)."
+      },
+      {
+        "type": "h2",
+        "text": "What did we test, and how?"
+      },
+      {
+        "type": "p",
+        "text": "We used four images from our own articles: a flat logo (a white lightning bolt with a cyan outline on a violet rounded tile) and a line drawing (a circle, a roof-shaped angle and the word ATELIER), plus two photos: a lake landscape and a blue 3D ribbon shape. The two simple images ran on the public Hugging Face demo; the two photos ran on a third-party website hosting the same Baidu model, because the free demo quota ran out and our test computer has no NVIDIA graphics card. The tracer was VectorPop's engine with its default settings."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Measured: the size of each SVG, the number of shapes, and a visual comparison with the original.",
+          "Not measured: other tracers or AI models, and any quality score (the comparison is visual). Speed is only an impression on shared online services: a logo took seconds, a photo several minutes."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How did the flat logo come out?"
+      },
+      {
+        "type": "p",
+        "text": "Very well on both sides. The AI file weighs 598 bytes and contains four shapes, each in a named group: background, rounded tile, lightning-border, lightning-core. The VectorPop file weighs 18.7 KB and also holds four paths. Both look like the original at normal size."
+      },
+      {
+        "type": "p",
+        "text": "The difference is in what you can do afterwards. Because the AI file is a few lines of readable code with meaningful names, editing it by hand, recolouring a layer or animating the bolt is easy. The traced file is correct but made of long, anonymous curves with many points; it is meant to be opened in a vector editor, not read. If you edit logos by hand or want a tiny SVG for the web, the AI result is genuinely attractive."
+      },
+      {
+        "type": "h2",
+        "text": "What happened to the lettering?"
+      },
+      {
+        "type": "p",
+        "text": "This is the finding that matters. On the line drawing, the AI redrew the circle and the angle correctly, but the word ATELIER became seven empty boxes in a row. The file is 821 bytes, tiny, clean, and wrong: the one element a customer would read is gone. The traced version, 20.5 KB, kept the word. It showed one flaw of its own, a slightly thickened stroke at the top of the circle, which the software's settings can usually correct."
+      },
+      {
+        "type": "p",
+        "text": "The cause is built into how the AI works. It writes plausible code for what it understands of the image, so it can simplify a shape, drop a small element or invent a placeholder. A tracer cannot do that: it has no idea what a letter is, so it simply reproduces the pixels' outline, curve by curve. For a logo that includes a name, a slogan or a stamp, that difference decides everything. Other testers have reported different behaviour on text, so treat our result as one data point rather than a rule."
+      },
+      {
+        "type": "h2",
+        "text": "How did it do on photos?"
+      },
+      {
+        "type": "p",
+        "text": "This is where the AI surprised us. On the lake landscape, it produced a 34 KB file with 88 shapes, 15 gradients and 13 groups, against 968 KB and 934 paths for VectorPop. On the blue 3D ribbon, 24 KB and 79 shapes against 564 KB and 494 paths. That is 20 to 30 times lighter, and the AI version looks like a clean, flat illustration."
+      },
+      {
+        "type": "p",
+        "text": "But it is not the same picture. On the landscape, the trees became a regular row of conifers, and the reflections and the sand bar were simplified. On the ribbon, the AI invented a different composition: the folds do not match the original. The tracer, heavy and slightly posterised (visible bands in the sky and the background), follows the real outlines. If you want a light, stylised illustration inspired by a photo, the AI is impressive. If you need the photo itself as vectors, it is not what you get."
+      },
+      {
+        "type": "p",
+        "text": "Can the tracer do better with other settings? We tried. A lighter setting (5 color levels, stronger speckle filter) halves the weight, to 731 KB for the landscape and 304 KB for the ribbon, but the sky and the forest turn into large blocks. The ‘Photo’ preset (gradients and color refinement) did worse on these two images: heavier (2.8 MB and 1.3 MB) and the ribbon came out distorted. That is only two photos, so treat it as a trend. The gap with the AI stays between 10 and 30 times."
+      },
+      {
+        "type": "h2",
+        "text": "Can you run it on your own computer?"
+      },
+      {
+        "type": "p",
+        "text": "Not on an ordinary one. According to the project's instructions, the official scripts expect Linux, Python 3.12 and an NVIDIA graphics card that supports BF16. Our test machine, like many office laptops, has only integrated Intel graphics, so we could not run it locally at all and had to use the shared demo, whose free quota ran out quickly."
+      },
+      {
+        "type": "p",
+        "text": "That has two consequences. First, the AI route today means either owning a suitable GPU or using an online service, which is the opposite of keeping a confidential file on your machine (see [vectorizing without uploading to the internet](/blog/vectorize-without-uploading-to-the-internet)). Second, a desktop application that must work for everyone, offline, on any PC, cannot depend on it. That is one of the reasons VectorPop stays a local tracer; the choice between [online and on-computer tools](/blog/vectorize-online-or-on-your-computer) matters more than it seems."
+      },
+      {
+        "type": "h2",
+        "text": "So which one should you use?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A simple flat logo, no text, that you want light and editable by hand: the AI is worth trying, if you have the hardware or accept an online demo.",
+          "A photo you want as a light, stylised illustration: the AI is worth trying, knowing it will not copy the scene. For a faithful rendition, use a tracer and accept a heavier file.",
+          "Anything with lettering, a slogan or a stamp: use a tracer, and check the result against the original, letter by letter.",
+          "A confidential file or a client logo: stay local (see [what a vector file is](/blog/what-is-a-vector-file) to check what you end up with).",
+          "A file for a laser, a cutter or embroidery: you need closed, predictable shapes, which a tracer gives; see [preparing a logo for laser engraving](/blog/logo-for-laser-engraving)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Whichever you choose, compare the SVG with the original before sending it to a printer. An AI file can look right and be missing a detail; a traced file can look right and be too heavy. Opening both at 400 % zoom takes one minute and avoids a lot of trouble."
+      },
+      {
+        "type": "h2",
+        "text": "What does this change for vectorization?"
+      },
+      {
+        "type": "p",
+        "text": "It is a real step forward for one use: getting a compact, structured SVG from a simple graphic. It is not, today, a replacement for tracing on logos with text, on anything that must be reproduced exactly, or when you need the photo itself as vectors. We will keep an eye on it and re-test when the model, the hardware requirements or the tools around it evolve. If you want to see what a tracer does on your own image, VectorPop runs on your computer, the free version includes 5 SVG exports, and Pro is 39 € once."
+      },
+      {
+        "type": "p",
+        "text": "Going further: the whole tracing process in five steps, with measurements on four types of image, is in [PNG to SVG: the complete method](/blog/png-to-svg-complete-method)."
+      }
+    ],
+    faq: [
+      {
+        "q": "Is Baidu's Unlimited-SVG free?",
+        "a": "Yes. It is published under the MIT licence, with code on GitHub and weights on Hugging Face. Running it yourself requires suitable hardware; the public demo has a limited free quota."
+      },
+      {
+        "q": "Does AI image-to-SVG keep the text?",
+        "a": "Not reliably. In our test on a line drawing, the word ATELIER became seven empty boxes, while the traced version kept it. Always compare the result with the original."
+      },
+      {
+        "q": "Is the AI's SVG of a photo faithful?",
+        "a": "No. In our tests on a landscape and a 3D shape, the AI file was 20 to 30 times lighter but redrew the scene in its own style: different trees, a different composition. A tracer is heavier but follows the real outlines."
+      },
+      {
+        "q": "Why is the AI's SVG so much smaller?",
+        "a": "It writes a few shapes with clean coordinates instead of following every pixel boundary. On our flat logo that meant 598 bytes against 18.7 KB for the traced file."
+      },
+      {
+        "q": "Can I run it on a laptop without an NVIDIA card?",
+        "a": "According to the project's instructions, the official scripts need Linux and an NVIDIA GPU with BF16 support. We could not run it locally on integrated graphics."
+      },
+      {
+        "q": "Does this replace classic vectorization?",
+        "a": "Not yet. It is promising for simple graphics, but tracing remains more faithful on text, photos and files that must be reproduced exactly."
+      }
     ],
   },
 ];

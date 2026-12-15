@@ -21,6 +21,7 @@ const PAIRS: Array<[string, string]> = [
   ["png-to-svg-complete-method", "png-vers-svg-methode-complete"],
   ["logo-for-a-stamp", "logo-pour-tampon"],
   ["logo-for-laser-engraving", "logo-pour-gravure-laser"],
+  ["ai-image-to-svg-vs-classic-vectorization", "ia-image-vers-svg-vs-vectorisation-classique"],
 ];
 
 const BASE = "https://www.vectorpop.fr/blog/";

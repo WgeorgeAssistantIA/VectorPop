@@ -1055,7 +1055,8 @@ export const seoFrDrafts: Draft[] = [
       {
         type: "p",
         text: "Posez-vous les questions dans cet ordre : le fichier peut-il sortir de mon ordinateur, à quelle fréquence vais-je recommencer, puis quel budget. Si vous cherchez une solution installée sans passer par Illustrator, [essayez VectorPop gratuitement](/) : 5 exports SVG inclus, traitement local sur Windows, Linux ou Android, et une version Pro à 39 € en paiement unique."
-      }
+      },
+      {"type": "p", "text": "Pour aller plus loin : lancer une IA de vectorisation en local demande une carte graphique NVIDIA, c'est pourquoi la plupart des gens passent par une démo en ligne. Voyez nos mesures dans [IA image vers SVG contre vectorisation classique](/blog/ia-image-vers-svg-vs-vectorisation-classique)."},
     ],
     faq: [
       {
@@ -1415,6 +1416,7 @@ export const seoFrDrafts: Draft[] = [
       { type: "h2", text: "Conclusion : cinq étapes et une limite honnête" },
       { type: "p", text: "Source, préréglage, réglages, fond, contrôle : dix minutes pour un logo, et un résultat fiable. La limite à retenir est celle que montrent nos mesures : le SVG est une approximation redessinée, excellente sur les aplats, lourde et d'allure d'affiche sur les photos. Une fois votre fichier prêt, [SVG ou PNG : lequel choisir](/blog/svg-vs-png-lequel-choisir) vous aide à choisir le bon format pour chaque usage. [VectorPop](/) s'essaie gratuitement, et tout se passe sur votre ordinateur." },
       {"type": "p", "text": "Pour aller plus loin : si le SVG part vers une machine laser, voyez [préparer un logo pour la gravure et la découpe laser](/blog/logo-pour-gravure-laser)."},
+      {"type": "p", "text": "Pour aller plus loin : une IA redessine désormais les images en SVG au lieu de les tracer. Nous l'avons comparée au tracé sur deux images dans [IA image vers SVG contre vectorisation classique](/blog/ia-image-vers-svg-vs-vectorisation-classique)."},
     ],
     faq: [
       { q: "Comment convertir un PNG en SVG ?", a: "En le vectorisant : choisissez le préréglage qui correspond à l'image, ajustez couleurs et filtre anti-parasites, retirez le fond si besoin, comparez avec l'original, puis exportez. Un convertisseur ne retrouve pas le détail manquant, il redessine les formes qu'il trouve." },
@@ -1467,6 +1469,164 @@ export const seoFrDrafts: Draft[] = [
       {"q": "Pourquoi une forme est-elle gravée ou coupée deux fois ?", "a": "Parce que les couleurs sont écrites en couches empilées : sur notre logo, 21 % de la surface est recouverte deux fois. Supprimez le fond et les formes en trop, ou utilisez le préréglage noir et blanc."},
       {"q": "VectorPop ajoute-t-il des ponts aux lettres d'un pochoir ?", "a": "Non. Les contre-formes (trous du B, du O, du A) sont des contours fermés qui tombent à la découpe : les ponts se dessinent dans un logiciel de dessin."},
       {"q": "VectorPop exporte-t-il du DXF ?", "a": "Non : SVG, et PDF vectoriel avec la version Pro. Ni DXF ni EPS."},
+    ],
+  },
+  {
+    slug: "ia-image-vers-svg-vs-vectorisation-classique",
+    title: "IA image vers SVG (Baidu Unlimited-SVG) contre vectorisation classique : ce que nous avons mesuré",
+    metaTitle: "IA image vers SVG ou tracé classique : test réel — VectorPop",
+    description: "Baidu vient de publier Unlimited-SVG, une IA open source qui redessine une image en SVG éditable. Nous l'avons comparée à un traceur classique sur les mêmes images : poids, éditabilité, et ce qu'elle perd.",
+    image: {
+      "src": "/images/blog/vectorpop-ia-vs-vectorisation-classique.jpg",
+      "alt": "Comparaison sur deux images : original, SVG redessiné par l'IA Unlimited-SVG et SVG tracé par VectorPop. Le fichier de l'IA fait environ 600 octets ; le texte devient des cases vides."
+    },
+    date: "2026-12-15",
+    author: "Équipe VectorPop",
+    lang: "fr",
+    content: [
+      {
+        "type": "p",
+        "text": "Début décembre 2026, Baidu a publié Unlimited-SVG, un modèle open source qui prend une image et écrit le code SVG qui la redessine. Nous l'avons comparé à un traceur classique (le moteur de VectorPop) sur les mêmes images. En bref : l'IA produit des fichiers remarquablement légers et bien organisés, 20 à 30 fois plus petits qu'un SVG tracé sur nos quatre images, mais elle redessine au lieu de copier : elle peut perdre votre texte sans prévenir et réinventer la composition d'une photo. Un traceur classique est plus lourd, mais il suit ce qui est réellement sur la page."
+      },
+      {
+        "type": "p",
+        "text": "C'est un petit test, quatre images, pas un banc d'essai. Nous précisons plus bas ce que nous avons mesuré et ce que nous n'avons pas mesuré."
+      },
+      {
+        "type": "h2",
+        "text": "Qu'est-ce qu'Unlimited-SVG, et en quoi diffère-t-il du tracé ?"
+      },
+      {
+        "type": "p",
+        "text": "Unlimited-SVG vient de l'équipe ERNIE de Baidu et est publié sous licence MIT, avec le code sur GitHub et les poids sur Hugging Face. Baidu décrit un modèle multimodal d'environ 0,5 milliard de paramètres actifs qui analyse une image (objets, contours, couleurs, relations entre éléments) puis écrit le SVG qui reconstruit la scène, avec des calques séparés et des formes groupées."
+      },
+      {
+        "type": "p",
+        "text": "Un traceur classique fait l'inverse. Il suit les frontières entre zones de couleur dans les pixels et les redessine en courbes. Il ne sait pas qu'une forme est un éclair : il voit seulement une région colorée. C'est pourquoi le tracé est fidèle mais anonyme, alors que l'approche IA est sémantique mais générative. Nous détaillons le tracé dans notre [guide complet pour vectoriser une image](/blog/comment-vectoriser-une-image-guide-complet)."
+      },
+      {
+        "type": "h2",
+        "text": "Qu'avons-nous testé, et comment ?"
+      },
+      {
+        "type": "p",
+        "text": "Nous avons pris quatre images de nos propres articles : un logo plat (un éclair blanc cerclé de cyan sur une tuile violette aux coins arrondis) et un dessin au trait (un cercle, un angle en forme de toit et le mot ATELIER), plus deux photos : un paysage de lac et une forme 3D bleue en ruban. Les deux images simples ont tourné sur la démo publique de Hugging Face ; les deux photos sur un site tiers qui héberge le même modèle de Baidu, car le quota gratuit de la démo s'est épuisé et notre ordinateur de test n'a pas de carte graphique NVIDIA. Le traceur était le moteur de VectorPop avec ses réglages par défaut."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mesuré : le poids de chaque SVG, le nombre de formes et une comparaison visuelle avec l'original.",
+          "Non mesuré : les autres traceurs ou modèles d'IA, et tout score de qualité (la comparaison est visuelle). La vitesse n'est qu'une impression sur des services en ligne partagés : quelques secondes pour un logo, plusieurs minutes pour une photo."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Comment le logo plat s'en est-il sorti ?"
+      },
+      {
+        "type": "p",
+        "text": "Très bien des deux côtés. Le fichier de l'IA pèse 598 octets et contient quatre formes, chacune dans un groupe nommé : fond, tuile arrondie, contour de l'éclair, cœur de l'éclair. Le fichier VectorPop pèse 18,7 Ko et contient aussi quatre tracés. Les deux ressemblent à l'original en taille normale."
+      },
+      {
+        "type": "p",
+        "text": "La différence se joue après. Comme le fichier de l'IA est un court code lisible avec des noms parlants, le modifier à la main, recolorer un calque ou animer l'éclair est facile. Le fichier tracé est correct mais fait de longues courbes anonymes avec beaucoup de points : il est fait pour être ouvert dans un éditeur vectoriel, pas lu. Si vous retouchez vos logos à la main ou voulez un SVG minuscule pour le web, le résultat de l'IA est réellement séduisant."
+      },
+      {
+        "type": "h2",
+        "text": "Qu'est-il arrivé au texte ?"
+      },
+      {
+        "type": "p",
+        "text": "C'est la découverte qui compte. Sur le dessin au trait, l'IA a bien redessiné le cercle et l'angle, mais le mot ATELIER est devenu sept cases vides alignées. Le fichier fait 821 octets, minuscule, propre, et faux : le seul élément qu'un client lirait a disparu. La version tracée, 20,5 Ko, a gardé le mot. Elle présente un défaut à elle, un trait un peu épaissi en haut du cercle, que les réglages du logiciel permettent généralement de corriger."
+      },
+      {
+        "type": "p",
+        "text": "La cause tient au fonctionnement même de l'IA. Elle écrit un code plausible pour ce qu'elle comprend de l'image : elle peut donc simplifier une forme, omettre un petit élément ou inventer un substitut. Un traceur ne peut pas : il ne sait pas ce qu'est une lettre, il reproduit simplement le contour des pixels, courbe par courbe. Pour un logo qui contient un nom, un slogan ou un tampon, cette différence est décisive. D'autres testeurs rapportent un comportement différent sur le texte : voyez notre résultat comme un point de mesure, pas comme une règle."
+      },
+      {
+        "type": "h2",
+        "text": "Et sur des photos ?"
+      },
+      {
+        "type": "p",
+        "text": "C'est là que l'IA nous a surpris. Sur le paysage de lac, elle a produit un fichier de 34 Ko avec 88 formes, 15 dégradés et 13 groupes, contre 968 Ko et 934 tracés pour VectorPop. Sur le ruban 3D bleu, 24 Ko et 79 formes contre 564 Ko et 494 tracés. C'est 20 à 30 fois plus léger, et la version de l'IA ressemble à une illustration plate et propre."
+      },
+      {
+        "type": "p",
+        "text": "Mais ce n'est pas la même image. Sur le paysage, les arbres sont devenus une rangée régulière de conifères, et les reflets et le banc de sable ont été simplifiés. Sur le ruban, l'IA a inventé une autre composition : les plis ne correspondent pas à l'original. Le traceur, lourd et légèrement posterisé (bandes visibles dans le ciel et le fond), suit les vrais contours. Pour une illustration légère et stylisée inspirée d'une photo, l'IA est impressionnante. Pour la photo elle-même en vecteurs, ce n'est pas ce que vous obtenez."
+      },
+      {
+        "type": "p",
+        "text": "Le traceur peut-il faire mieux avec d'autres réglages ? Nous avons essayé. Un réglage plus léger (5 niveaux de couleur, filtre de petits fragments plus fort) divise le poids par deux, à 731 Ko pour le paysage et 304 Ko pour le ruban, mais le ciel et la forêt tombent en gros blocs. Le préréglage « Photo » (dégradés et affinage des couleurs) a fait moins bien sur ces deux images : plus lourd (2,8 Mo et 1,3 Mo) et un ruban déformé. Ce ne sont que deux photos, donc une tendance, pas une règle. L'écart avec l'IA reste de 10 à 30 fois."
+      },
+      {
+        "type": "h2",
+        "text": "Peut-on la faire tourner sur son propre ordinateur ?"
+      },
+      {
+        "type": "p",
+        "text": "Pas sur un ordinateur ordinaire. D'après les instructions du projet, les scripts officiels demandent Linux, Python 3.12 et une carte graphique NVIDIA compatible BF16. Notre machine de test, comme beaucoup de portables de bureau, n'a qu'un circuit graphique Intel intégré : impossible de la lancer en local, et il a fallu passer par la démo partagée, dont le quota gratuit s'est vite épuisé."
+      },
+      {
+        "type": "p",
+        "text": "Deux conséquences. D'abord, la voie IA suppose aujourd'hui de posséder un GPU adapté ou d'utiliser un service en ligne, ce qui est l'inverse de garder un fichier confidentiel sur sa machine (voir [vectoriser sans envoyer sur internet](/blog/vectoriser-sans-envoyer-sur-internet)). Ensuite, une application de bureau qui doit fonctionner pour tout le monde, hors ligne, sur n'importe quel PC, ne peut pas en dépendre. C'est l'une des raisons pour lesquelles VectorPop reste un traceur local ; le choix entre [outil en ligne et outil sur ordinateur](/blog/vectoriser-en-ligne-ou-sur-ordinateur) compte plus qu'il n'y paraît."
+      },
+      {
+        "type": "h2",
+        "text": "Alors, lequel utiliser ?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Un logo plat simple, sans texte, que vous voulez léger et modifiable à la main : l'IA vaut l'essai, si vous avez le matériel ou acceptez une démo en ligne.",
+          "Une photo que vous voulez en illustration légère et stylisée : l'IA vaut l'essai, en sachant qu'elle ne copiera pas la scène. Pour une version fidèle, utilisez un traceur et acceptez un fichier plus lourd.",
+          "Tout ce qui contient du texte, un slogan ou un tampon : utilisez un traceur, et vérifiez le résultat contre l'original, lettre par lettre.",
+          "Un fichier confidentiel ou le logo d'un client : restez en local (voir [ce qu'est un fichier vectoriel](/blog/qu-est-ce-qu-un-fichier-vectoriel) pour vérifier ce que vous obtenez).",
+          "Un fichier pour un laser, une découpeuse ou une brodeuse : il faut des formes fermées et prévisibles, ce que donne un traceur ; voir [préparer un logo pour la gravure laser](/blog/logo-pour-gravure-laser)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quel que soit votre choix, comparez le SVG à l'original avant de l'envoyer à un imprimeur. Un fichier d'IA peut sembler juste et manquer d'un détail ; un fichier tracé peut sembler juste et être trop lourd. Ouvrir les deux à 400 % de zoom prend une minute et évite bien des ennuis."
+      },
+      {
+        "type": "h2",
+        "text": "Qu'est-ce que cela change pour la vectorisation ?"
+      },
+      {
+        "type": "p",
+        "text": "C'est un vrai progrès pour un usage : obtenir un SVG compact et structuré à partir d'un graphisme simple. Ce n'est pas, aujourd'hui, un remplaçant du tracé pour les logos avec du texte, pour tout ce qui doit être reproduit à l'identique, ou quand vous voulez la photo elle-même en vecteurs. Nous gardons un œil dessus et referons le test quand le modèle, les exigences matérielles ou les outils autour évolueront. Pour voir ce que fait un traceur sur votre propre image, VectorPop tourne sur votre ordinateur, la version gratuite inclut 5 exports SVG et la version Pro coûte 39 € une fois."
+      },
+      {
+        "type": "p",
+        "text": "Pour aller plus loin : tout le processus de tracé en cinq étapes, avec des mesures sur quatre types d'image, est dans [PNG vers SVG : la méthode complète](/blog/png-vers-svg-methode-complete)."
+      }
+    ],
+    faq: [
+      {
+        "q": "Unlimited-SVG de Baidu est-il gratuit ?",
+        "a": "Oui. Il est publié sous licence MIT, avec le code sur GitHub et les poids sur Hugging Face. Le faire tourner soi-même demande du matériel adapté ; la démo publique a un quota gratuit limité."
+      },
+      {
+        "q": "L'IA image vers SVG conserve-t-elle le texte ?",
+        "a": "Pas de façon fiable. Dans notre test sur un dessin au trait, le mot ATELIER est devenu sept cases vides, alors que la version tracée l'a gardé. Comparez toujours le résultat à l'original."
+      },
+      {
+        "q": "Le SVG d'une photo par l'IA est-il fidèle ?",
+        "a": "Non. Dans nos tests sur un paysage et une forme 3D, le fichier de l'IA était 20 à 30 fois plus léger mais redessinait la scène à sa façon : arbres différents, autre composition. Un traceur est plus lourd mais suit les vrais contours."
+      },
+      {
+        "q": "Pourquoi le SVG de l'IA est-il bien plus petit ?",
+        "a": "Elle écrit quelques formes aux coordonnées nettes au lieu de suivre chaque frontière de pixels. Sur notre logo plat : 598 octets contre 18,7 Ko pour le fichier tracé."
+      },
+      {
+        "q": "Peut-on la lancer sur un portable sans carte NVIDIA ?",
+        "a": "D'après les instructions du projet, les scripts officiels demandent Linux et un GPU NVIDIA compatible BF16. Nous n'avons pas pu la lancer en local avec un circuit graphique intégré."
+      },
+      {
+        "q": "Cela remplace-t-il la vectorisation classique ?",
+        "a": "Pas encore. C'est prometteur pour les graphismes simples, mais le tracé reste plus fidèle sur le texte, les photos et les fichiers à reproduire à l'identique."
+      }
     ],
   },
 ];
