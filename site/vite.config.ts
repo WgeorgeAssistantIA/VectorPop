@@ -15,14 +15,22 @@ export default defineConfig({
   nitro: {
     preset: "vercel",
     routeRules: {
+      // CDN cache for SSR pages: Vercel serves repeat visits (bots included) from cache
+      // instead of running the function (Hobby Active CPU quota). Content updates appear
+      // within ~1h of a request, and immediately after a new deployment.
       "/**": {
         headers: {
+          "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
           "X-Content-Type-Options": "nosniff",
           "X-Frame-Options": "SAMEORIGIN",
           "Referrer-Policy": "strict-origin-when-cross-origin",
           "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
         },
       },
+      "/assets/**": { headers: { "Cache-Control": "public, max-age=31536000, immutable" } },
+      "/api/**": { headers: { "Cache-Control": "no-store" } },
+      // /api/downloads sets its own 1h CDN cache (GitHub API rate limit).
+      "/api/downloads": { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
     },
   },
 });
