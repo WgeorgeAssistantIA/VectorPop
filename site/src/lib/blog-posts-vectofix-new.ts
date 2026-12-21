@@ -1430,7 +1430,8 @@ export const vectofixNewPosts: BlogPost[] = [
       {
         type: "p",
         text: "Related reading: if your source is a small logo from an email or a screenshot, see [how to vectorize a low-resolution logo without losing details](/vectofix/blog/how-to-vectorize-a-low-resolution-logo-without-losing-details)."
-      }
+      },
+      { type: "p", text: "On the same subject: [why logo vectorization often produces bad results](/vectofix/blog/why-logo-vectorization-often-produces-bad-results), with measurements on letters and colours." },
     ],
     faq: [
       {
@@ -1855,7 +1856,8 @@ export const vectofixNewPosts: BlogPost[] = [
       {
         type: "p",
         text: "À lire aussi : si votre source est un petit logo reçu par mail ou une capture, voyez [vectoriser un logo basse résolution sans perdre les détails](/vectofix/blog/vectoriser-un-logo-basse-resolution-sans-perdre-les-details)."
-      }
+      },
+      { type: "p", text: "Sur le même sujet : [pourquoi la vectorisation de logo donne souvent de mauvais résultats](/vectofix/blog/pourquoi-la-vectorisation-de-logo-donne-souvent-de-mauvais-resultats), avec des mesures sur les lettres et les couleurs." },
     ],
     faq: [
       {
@@ -4017,6 +4019,7 @@ export const vectofixNewPosts: BlogPost[] = [
       { type: "p", text: "Pour aller plus loin : si le logo doit finir sur une bâche ou une enseigne, voyez [comment convertir un logo PNG en SVG pour l'impression grand format](/vectofix/blog/convertir-un-logo-png-en-svg-pour-l-impression-grand-format), où nous mesurons l'écart d'un tracé agrandi à 2 mètres." },
       { type: "p", text: "Pour les très petits éléments (points, trous, traits fins), la règle de taille du filtre parasites est mesurée dans [pourquoi les petits détails disparaissent quand on convertit un PNG en SVG](/vectofix/blog/pourquoi-les-petits-details-disparaissent-en-convertissant-png-en-svg)." },
       { type: "p", text: "À lire aussi : quand vectoriser automatiquement, tracer à la main ou réparer localement, avec des mesures, est traité dans [vectorisation automatique ou traçage manuel](/vectofix/blog/vectorisation-automatique-ou-tracage-manuel)." },
+      { type: "p", text: "Sur le même sujet : [pourquoi la vectorisation de logo donne souvent de mauvais résultats](/vectofix/blog/pourquoi-la-vectorisation-de-logo-donne-souvent-de-mauvais-resultats), avec des mesures sur les lettres et les couleurs." },
     ],
     faq: [
       {
@@ -4134,6 +4137,7 @@ export const vectofixNewPosts: BlogPost[] = [
       { type: "p", text: "Going further: if the logo is headed for a banner or a sign, see [how to convert a logo from PNG to SVG for large-format print](/vectofix/blog/how-to-convert-a-logo-from-png-to-svg-for-high-end-print), where we measure how far a trace drifts when enlarged to 2 metres." },
       { type: "p", text: "For very small elements (dots, holes, thin strokes), the size rule of the speckle filter is measured in [why small details disappear when you convert PNG to SVG](/vectofix/blog/why-small-details-disappear-when-you-convert-png-to-svg)." },
       { type: "p", text: "Related reading: when to trace automatically, by hand or with a local repair, with measurements, is covered in [automatic vectorization vs manual tracing](/vectofix/blog/automatic-vectorization-vs-manual-tracing)." },
+      { type: "p", text: "On the same subject: [why logo vectorization often produces bad results](/vectofix/blog/why-logo-vectorization-often-produces-bad-results), with measurements on letters and colours." },
     ],
     faq: [
       {
@@ -4703,6 +4707,7 @@ export const vectofixNewPosts: BlogPost[] = [
       { type: "h2", text: "Conclusion: automatic first, precision where it counts" },
       { type: "p", text: "Start automatic: on a clean flat logo you will rarely need more. Repair locally when the source is damaged and the zone matters, and keep an eye on the nodes. Draw by hand only the marks that must be perfect. You can try VectoFix with 3 full-resolution exports; Pro is a one-time €39. To discover the tool, read the [introduction to VectoFix](/vectofix/blog/introducing-vectofix)." },
       { type: "p", text: "Related reading: [how to reduce SVG nodes without losing important details](/vectofix/blog/how-to-reduce-svg-nodes-without-losing-important-details), with measurements on simplification." },
+      { type: "p", text: "On the same subject: [why logo vectorization often produces bad results](/vectofix/blog/why-logo-vectorization-often-produces-bad-results), with measurements on letters and colours." },
     ],
     faq: [
       { q: "Is manual tracing better than automatic?", a: "Not always. It gives full control over nodes and geometry but costs time and skill. Automatic is fast and, on a clean flat logo, already faithful: an error under 1 on 255 in our test." },
@@ -4777,6 +4782,7 @@ export const vectofixNewPosts: BlogPost[] = [
       { type: "h2", text: "Conclusion : l'automatique d'abord, la précision là où elle compte" },
       { type: "p", text: "Commencez par l'automatique : sur un logo propre en aplats, vous aurez rarement besoin de plus. Réparez localement quand la source est abîmée et que la zone compte, en surveillant les nœuds. Ne dessinez à la main que les marques qui doivent être parfaites. Vous pouvez essayer VectoFix avec 3 exports en pleine résolution ; Pro est un achat unique de 39 €. Pour découvrir l'outil, lisez la [présentation de VectoFix](/vectofix/blog/presentation-vectofix)." },
       { type: "p", text: "À lire aussi : [comment réduire les nœuds d'un SVG sans perdre les détails importants](/vectofix/blog/reduire-les-noeuds-d-un-svg-sans-perdre-les-details-importants), avec des mesures sur la simplification." },
+      { type: "p", text: "Sur le même sujet : [pourquoi la vectorisation de logo donne souvent de mauvais résultats](/vectofix/blog/pourquoi-la-vectorisation-de-logo-donne-souvent-de-mauvais-resultats), avec des mesures sur les lettres et les couleurs." },
     ],
     faq: [
       { q: "Le traçage manuel est-il meilleur que l'automatique ?", a: "Pas toujours. Il donne un contrôle total sur les nœuds et la géométrie, mais coûte du temps et du savoir-faire. L'automatique est rapide et, sur un logo propre en aplats, déjà fidèle : un écart inférieur à 1 sur 255 dans notre test." },
@@ -5269,6 +5275,136 @@ export const vectofixNewPosts: BlogPost[] = [
       { q: "La simplification abîme-t-elle la forme ?", a: "Plus on la force, plus l'écart grandit. Dans notre test, passer de 1,5 à 3 px n'a rien coûté de mesurable ; à 12 px, l'écart est monté de 4,16 à 4,57." },
       { q: "Un filtre de parasites aide-t-il ?", a: "Oui sur les sources bruitées : à 10 au lieu de 4, il a fait passer un tracé de 1 199 à 507 nœuds. Mais il peut aussi retirer de vrais petits détails : vérifiez le résultat." },
       { q: "Inkscape ou LightBurn peuvent-ils réduire les nœuds ?", a: "Oui. Inkscape a la commande Simplifier (Ctrl+L) et LightBurn a Optimize Selected Shapes (Alt+Maj+O). Vérifiez toujours le résultat à fort zoom." },
+    ],
+  }),
+  make({
+    slug: "why-logo-vectorization-often-produces-bad-results",
+    title: "Why Logo Vectorization Often Produces Bad Results",
+    metaTitle: "Why logo vectorization goes wrong — VectoFix",
+    description: "Lost counters, ragged circles, a brand colour turned brown: why a logo traces badly, with measurements on the VectoFix engine.",
+    image: { src: "/images/blog/vectofix-logo-bad-results-en.jpg", alt: "Four VectoFix renders of a fictional logo: 1,200 px source keeps 12 text counters of 12, 400 px keeps 8, 200 px JPEG keeps 1, and with Colours set to 2 the blue and orange become brown" },
+    date: "2026-12-21",
+    author: "The VectoFix Team",
+    lang: "en",
+    app: "vectofix",
+    content: [
+      { type: "p", text: "Logos often vectorize badly for two reasons: the file is too small or too compressed to still contain the shapes, and the settings merge things that must stay separate. In our test on one logo, a 1,200 px source kept all the text shapes, while a 200 px compressed copy lost most of the small lettering; and setting Colours to 2 turned a blue and orange logo into a single brown." },
+      { type: "p", text: "A tracer only sees pixels: it does not know that a ring is a circle, that two letters are separate or that your orange is a brand colour. The general mechanism is described in [why a PNG to SVG conversion does not look like the original](/vectofix/blog/why-png-to-svg-conversion-doesnt-look-like-the-original). Here we look at what is specific to logos, with figures measured on the VectoFix engine." },
+      { type: "h2", text: "What makes a logo hard to trace?" },
+      { type: "ul", items: [
+        "Lettering, where counters (the holes in A, B, R, e), serifs and thin strokes decide whether it can be read;",
+        "Exact geometry: true circles, straight lines, even spacing, which the eye checks at once;",
+        "Small source files, often taken from a website header, an email signature or an avatar;",
+        "Brand colours that must stay what they are, while a tracer reduces colours to a palette.",
+      ] },
+      { type: "h2", text: "What did we measure?" },
+      { type: "p", text: "We drew a fictional logo: an orange ring, the initials AB, the words ATELIER BOREAL in a serif face and a smaller line in italics, in two colours (dark blue and orange). The reference is the clean 1,200 px image. We traced copies of it with the Flat preset, as PNG and as heavily compressed JPEG (quality 30). On the two lines of text, the reference has 30 separate ink shapes and 12 counters: a different number means letters merged, broke apart or vanished. The gap is the average difference per pixel, out of 255, between the rendered SVG and the reference." },
+      { type: "ul", items: [
+        "1,200 px PNG: 30 shapes, 12 counters, gap 2.12, 1,314 nodes;",
+        "1,200 px JPEG: 30 shapes, 12 counters, gap 2.30, 4,857 nodes;",
+        "400 px PNG: 24 shapes, 8 counters, gap 3.78, 856 nodes;",
+        "400 px JPEG: 25 shapes, 6 counters, gap 5.35, 2,909 nodes;",
+        "200 px PNG: 14 shapes, 4 counters, gap 7.23, 438 nodes;",
+        "200 px JPEG: 12 shapes, 1 counter, gap 9.07, 1,472 nodes.",
+      ] },
+      { type: "p", text: "At 200 px in JPEG the small italic line is unreadable, the letters of the name run into each other and the ring edge becomes ragged: the irregularity of its radius goes from 0.39 px on the reference to 3.57 px. Note also that a low node count is not a sign of quality: the 200 px PNG has few nodes because shapes have disappeared." },
+      { type: "h2", text: "Does upscaling a small logo fix it?" },
+      { type: "p", text: "Partly, and less than hoped. We enlarged the files three times before tracing. On the 200 px JPEG the gap improved from 9.07 to 6.78, but the text came out in 45 pieces instead of 30, with 3 counters out of 12: smoother edges, letters still broken. On the 400 px PNG it recovered 11 counters instead of 8 but split the text into 58 shapes. Enlarging does not bring back information that is not in the file. A bigger original is worth far more; see [how to vectorize a low-resolution logo](/vectofix/blog/how-to-vectorize-a-low-resolution-logo-without-losing-details)." },
+      { type: "h2", text: "Why did our logo turn brown?" },
+      { type: "p", text: "The Colours slider limits the palette used for the whole image, white background included. On the 1,200 px JPEG we moved it from 2 to 6 (6 is the value of the Flat preset):" },
+      { type: "ul", items: [
+        "2: blue and orange are merged into one brown, gap 8.42;",
+        "3: both colours are kept (the orange comes out within 4 units of the original on each channel), gap 2.26, 1,537 nodes;",
+        "4: gap 2.06, 3,069 nodes;",
+        "6: gap 2.30, 4,857 nodes.",
+      ] },
+      { type: "p", text: "On this file, 3 gives almost the same fidelity as 6 with about three times fewer nodes, and 2 ruins the logo. The right value depends on your colours and on gradients, so do not copy ours: lower the slider step by step and stop just before a colour changes. A tool that only reports a smaller file would not tell you the brand colour is gone." },
+      { type: "h2", text: "Why do automatic tools not notice?" },
+      { type: "p", text: "Many tools produce a file and stop: they do not compare it with your image. The first inspection must then be yours, at high zoom, switching between the original and the SVG. Check the smallest line of text first, then the counters, the round shapes, the corners and the colours. VectoFix also renders the SVG back, compares it with your image and shows a damage map of the zones that differ. The map points to places to look at; it does not judge whether a letter is still the right letter." },
+      { type: "h2", text: "When is redrawing the better choice?" },
+      { type: "p", text: "When the logo is small, important and geometric, redrawing the ring and lines with a pen tool gives a cleaner result, and resetting the text in the original typeface, if you know it and are licensed to use it, beats any trace of 200 px lettering. Tracers such as [Potrace](https://potrace.sourceforge.net) do their job well, but they were not designed to recover a designer's intentions. Our comparison of [automatic vectorization and manual tracing](/vectofix/blog/automatic-vectorization-vs-manual-tracing) gives a decision grid." },
+      { type: "h2", text: "What is a sensible order of work?" },
+      { type: "ul", items: [
+        "Look for a better source: the designer's vector file, a PDF, a print file or a large export;",
+        "Trace with the Flat preset, then lower Colours only while the brand colours stay right;",
+        "Zoom on the smallest text and on round shapes;",
+        "Repair the broken zones locally, and redraw only the shapes that must be exact.",
+      ] },
+      { type: "p", text: "For details that vanished, [why small details disappear when you convert PNG to SVG](/vectofix/blog/why-small-details-disappear-when-you-convert-png-to-svg) explains what can be recovered." },
+      { type: "h2", text: "Conclusion: check the letters and the colours" },
+      { type: "p", text: "A bad logo trace is rarely a surprise once you know where to look: small lettering, counters, circles and brand colours. These figures come from a single logo that we drew and compressed ourselves: they show tendencies, not thresholds. [VectoFix](/vectofix/en) offers 3 full-resolution SVG exports to try it on your own logo; the Pro licence is a one-time €39." },
+    ],
+    faq: [
+      { q: "Why does my logo look different after vectorization?", a: "The source may be too small or compressed to keep the lettering, or the settings reduced the colours too far. Compare the SVG with the original at high zoom." },
+      { q: "What size should a logo be before vectorizing it?", a: "As large as you can find. In our test a 1,200 px source kept every text shape and a 200 px one did not. There is no universal threshold: it depends on how small the text is inside the logo." },
+      { q: "Why did my brand colour change?", a: "The palette is too small: two close or distinct colours get averaged. Raise the Colours setting until the original colours come back." },
+      { q: "Does upscaling help before tracing?", a: "It can smooth edges, but in our test it did not restore broken letters. A better original is the real fix." },
+      { q: "Should a logo always be redrawn by hand?", a: "No. Trace, inspect, repair, and redraw only what must be exact." },
+    ],
+  }),
+  make({
+    slug: "pourquoi-la-vectorisation-de-logo-donne-souvent-de-mauvais-resultats",
+    title: "Pourquoi la vectorisation de logo donne souvent de mauvais résultats",
+    metaTitle: "Vectorisation de logo ratée : pourquoi — VectoFix",
+    description: "Contreformes perdues, cercles déchiquetés, couleur de marque devenue marron : pourquoi un logo se vectorise mal, avec nos mesures sur VectoFix.",
+    image: { src: "/images/blog/vectofix-logo-mauvais-resultats-fr.jpg", alt: "Quatre rendus VectoFix d'un logo fictif : la source de 1 200 px garde 12 contreformes sur 12, celle de 400 px en garde 8, le JPEG de 200 px une seule, et avec Couleurs sur 2 le bleu et l'orange deviennent marron" },
+    date: "2026-12-21",
+    author: "L'équipe VectoFix",
+    lang: "fr",
+    app: "vectofix",
+    content: [
+      { type: "p", text: "Un logo se vectorise souvent mal pour deux raisons : le fichier est trop petit ou trop compressé pour contenir encore les formes, et les réglages fusionnent ce qui devrait rester séparé. Dans notre test sur un logo, une source de 1 200 px a gardé toutes les formes du texte, alors qu'une copie compressée de 200 px a perdu la plupart du petit lettrage ; et avec le réglage Couleurs sur 2, un logo bleu et orange est devenu entièrement marron." },
+      { type: "p", text: "Un vectoriseur ne voit que des pixels : il ignore qu'un anneau est un cercle, que deux lettres sont distinctes ou que votre orange est une couleur de marque. Le mécanisme général est décrit dans [pourquoi une conversion PNG en SVG ne ressemble pas à l'original](/vectofix/blog/pourquoi-conversion-png-svg-ne-ressemble-pas-a-l-original). Ici, on regarde ce qui est propre aux logos, avec des chiffres mesurés sur le moteur de VectoFix." },
+      { type: "h2", text: "Qu'est-ce qui rend un logo difficile à vectoriser ?" },
+      { type: "ul", items: [
+        "Le lettrage, où les contreformes (les trous du A, du B, du R, du e), les empattements et les traits fins décident de la lisibilité ;",
+        "La géométrie exacte : vrais cercles, lignes droites, espacements réguliers, que l'œil contrôle immédiatement ;",
+        "Des fichiers sources petits, souvent repris d'un en-tête de site, d'une signature d'e-mail ou d'un avatar ;",
+        "Des couleurs de marque qui doivent rester les mêmes, alors qu'un vectoriseur réduit les couleurs à une palette.",
+      ] },
+      { type: "h2", text: "Qu'avons-nous mesuré ?" },
+      { type: "p", text: "Nous avons dessiné un logo fictif : un anneau orange, les initiales AB, les mots ATELIER BOREAL dans une police à empattements et une ligne plus petite en italique, en deux couleurs (bleu foncé et orange). La référence est l'image nette de 1 200 px. Nous en avons tracé des copies avec le préréglage Aplats, en PNG et en JPEG très compressé (qualité 30). Sur les deux lignes de texte, la référence compte 30 formes d'encre séparées et 12 contreformes : un nombre différent signifie que des lettres ont fusionné, se sont brisées ou ont disparu. L'écart est la différence moyenne par pixel, sur 255, entre le SVG rendu et la référence." },
+      { type: "ul", items: [
+        "PNG 1 200 px : 30 formes, 12 contreformes, écart 2,12, 1 314 nœuds ;",
+        "JPEG 1 200 px : 30 formes, 12 contreformes, écart 2,30, 4 857 nœuds ;",
+        "PNG 400 px : 24 formes, 8 contreformes, écart 3,78, 856 nœuds ;",
+        "JPEG 400 px : 25 formes, 6 contreformes, écart 5,35, 2 909 nœuds ;",
+        "PNG 200 px : 14 formes, 4 contreformes, écart 7,23, 438 nœuds ;",
+        "JPEG 200 px : 12 formes, 1 contreforme, écart 9,07, 1 472 nœuds.",
+      ] },
+      { type: "p", text: "À 200 px en JPEG, la petite ligne en italique est illisible, les lettres du nom se rejoignent et le bord de l'anneau devient déchiqueté : l'irrégularité de son rayon passe de 0,39 px sur la référence à 3,57 px. Remarquez aussi qu'un faible nombre de nœuds n'est pas un signe de qualité : le PNG de 200 px en a peu parce que des formes ont disparu." },
+      { type: "h2", text: "Agrandir un petit logo règle-t-il le problème ?" },
+      { type: "p", text: "En partie, et moins qu'on l'espère. Nous avons agrandi les fichiers trois fois avant de les tracer. Sur le JPEG de 200 px, l'écart s'améliore de 9,07 à 6,78, mais le texte ressort en 45 morceaux au lieu de 30, avec 3 contreformes sur 12 : des bords plus lisses, des lettres toujours cassées. Sur le PNG de 400 px, on retrouve 11 contreformes au lieu de 8, mais le texte se découpe en 58 formes. Agrandir ne rend pas une information absente du fichier. Un original plus grand vaut bien davantage ; voir [vectoriser un logo basse résolution](/vectofix/blog/vectoriser-un-logo-basse-resolution-sans-perdre-les-details)." },
+      { type: "h2", text: "Pourquoi notre logo est-il devenu marron ?" },
+      { type: "p", text: "Le curseur Couleurs limite la palette utilisée pour toute l'image, fond blanc compris. Sur le JPEG de 1 200 px, nous l'avons fait varier de 2 à 6 (6 est la valeur du préréglage Aplats) :" },
+      { type: "ul", items: [
+        "2 : le bleu et l'orange sont fusionnés en un seul marron, écart 8,42 ;",
+        "3 : les deux couleurs sont conservées (l'orange ressort à 4 unités près de l'original sur chaque canal), écart 2,26, 1 537 nœuds ;",
+        "4 : écart 2,06, 3 069 nœuds ;",
+        "6 : écart 2,30, 4 857 nœuds.",
+      ] },
+      { type: "p", text: "Sur ce fichier, 3 donne presque la même fidélité que 6 avec environ trois fois moins de nœuds, et 2 détruit le logo. La bonne valeur dépend de vos couleurs et de vos dégradés, ne recopiez donc pas la nôtre : baissez le curseur cran par cran et arrêtez-vous juste avant qu'une couleur change. Un outil qui annoncerait seulement un fichier plus léger ne vous dirait pas que la couleur de marque a disparu." },
+      { type: "h2", text: "Pourquoi les outils automatiques ne le remarquent-ils pas ?" },
+      { type: "p", text: "Beaucoup d'outils produisent un fichier et s'arrêtent : ils ne le comparent pas à votre image. La première inspection doit alors être la vôtre, à fort zoom, en alternant entre l'original et le SVG. Vérifiez d'abord la plus petite ligne de texte, puis les contreformes, les formes rondes, les angles et les couleurs. VectoFix, lui, réaffiche le SVG, le compare à votre image et montre une carte des dégradations des zones qui diffèrent. La carte indique où regarder ; elle ne juge pas si une lettre est encore la bonne lettre." },
+      { type: "h2", text: "Quand vaut-il mieux redessiner ?" },
+      { type: "p", text: "Quand le logo est petit, important et géométrique, redessiner l'anneau et les lignes à la plume donne un résultat plus propre, et recomposer le texte avec la police d'origine, si vous la connaissez et avez le droit de l'utiliser, vaut mieux que n'importe quel tracé d'un lettrage de 200 px. Des vectoriseurs comme [Potrace](https://potrace.sourceforge.net) font bien leur travail, mais ils n'ont pas été conçus pour retrouver les intentions d'un graphiste. Notre comparaison [vectorisation automatique ou traçage manuel](/vectofix/blog/vectorisation-automatique-ou-tracage-manuel) donne une grille de décision." },
+      { type: "h2", text: "Dans quel ordre travailler ?" },
+      { type: "ul", items: [
+        "Chercher une meilleure source : le fichier vectoriel du graphiste, un PDF, un fichier d'impression ou un grand export ;",
+        "Tracer avec le préréglage Aplats, puis baisser Couleurs seulement tant que les couleurs de marque restent justes ;",
+        "Zoomer sur le plus petit texte et sur les formes rondes ;",
+        "Réparer localement les zones cassées, et ne redessiner que les formes qui doivent être exactes.",
+      ] },
+      { type: "p", text: "Pour les détails disparus, [pourquoi les petits détails disparaissent quand on convertit un PNG en SVG](/vectofix/blog/pourquoi-les-petits-details-disparaissent-en-convertissant-png-en-svg) explique ce qui peut être récupéré." },
+      { type: "h2", text: "Conclusion : vérifiez les lettres et les couleurs" },
+      { type: "p", text: "Une mauvaise vectorisation de logo est rarement une surprise quand on sait où regarder : petit lettrage, contreformes, cercles et couleurs de marque. Ces chiffres viennent d'un seul logo, que nous avons dessiné et compressé nous-mêmes : ils montrent des tendances, pas des seuils. [VectoFix](/vectofix) propose 3 exports SVG en pleine résolution pour essayer sur votre propre logo ; la licence Pro est un achat unique de 39 €." },
+    ],
+    faq: [
+      { q: "Pourquoi mon logo est-il différent après vectorisation ?", a: "La source est peut-être trop petite ou trop compressée pour garder le lettrage, ou les réglages ont trop réduit les couleurs. Comparez le SVG à l'original à fort zoom." },
+      { q: "Quelle taille doit faire un logo avant de le vectoriser ?", a: "La plus grande que vous trouviez. Dans notre test, une source de 1 200 px a gardé toutes les formes du texte, pas celle de 200 px. Il n'y a pas de seuil universel : cela dépend de la taille du texte dans le logo." },
+      { q: "Pourquoi ma couleur de marque a-t-elle changé ?", a: "La palette est trop petite : des couleurs différentes sont moyennées. Remontez le réglage Couleurs jusqu'à retrouver les teintes d'origine." },
+      { q: "Agrandir l'image avant de vectoriser aide-t-il ?", a: "Cela peut lisser les bords, mais dans notre test les lettres cassées ne sont pas revenues. Un meilleur original est la vraie solution." },
+      { q: "Faut-il toujours redessiner un logo à la main ?", a: "Non. Vectorisez, inspectez, réparez, et ne redessinez que ce qui doit être exact." },
     ],
   }),
 ];
