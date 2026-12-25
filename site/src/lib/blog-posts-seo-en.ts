@@ -198,6 +198,25 @@ export const seoEnDrafts: Draft[] = [
         type: "p",
         text: "In practice, a JPG is often the only file available: a logo received by email, saved from a website, photographed from a document. Converting it takes a bit of method. This article explains why JPG is a problem, how to prepare it, which settings to use and how to check the result is usable for printing or cutting.",
       },
+      { type: "h2", text: "Which JPG images can become a usable SVG?" },
+      {
+        type: "p",
+        text: "Any JPG can be converted, but not every JPG gives a usable SVG. Logos, icons and drawings with flat colours are good candidates. Photographs are not. To put figures on it, we ran one five-colour drawing and three photos through VectorPop's engine.",
+      },
+      { type: "h3", text: "Can a multicolor JPG be converted into separate SVG shapes?" },
+      {
+        type: "p",
+        text: "Yes, if the colours are flat. Our 800-pixel test drawing had five colours, but once saved as a JPG it contained 13,993 different shades because of smoothed edges and compression. With the “Detailed color logo” preset, the SVG came out with five shapes, one per colour. With the “Flat logo (color)” preset, the same image gave 16 shapes in 9 colours. Try both and compare the previews.",
+      },
+      {
+        type: "p",
+        text: "One point to know before cutting: these shapes are separate objects, but they are stacked, not fitted side by side like a jigsaw. In our test, the white background covers the whole image and the blue disc continues under the other colours. That is fine for a screen or for print. For layered vinyl, you may need to hollow out the lower colours in Inkscape, as explained in [cleaning up a vector before vinyl cutting](/vectofix/blog/how-to-clean-up-a-vector-before-vinyl-cutting).",
+      },
+      { type: "h3", text: "Can a JPG photograph be converted into a detailed SVG?" },
+      {
+        type: "p",
+        text: "Technically yes, but the result is a stylized picture made of colour patches, and a heavy one. Our three photos, resized to 1,000 pixels at most, gave SVG files about 10 to 16 times heavier than the JPG. One of them went from 67 KB to 1,072 KB, with 1,185 shapes. Keep the JPG if you want a faithful photo; vectorize it only for a poster effect, or cut out a silhouette first.",
+      },
       { type: "h2", text: "Why is a JPG harder to vectorize than a PNG?" },
       {
         type: "p",
@@ -332,6 +351,10 @@ export const seoEnDrafts: Draft[] = [
       {
         q: "Can I convert a photo saved as JPG into a clean SVG?",
         a: "You can convert it, but the result is an approximation made of colour zones, not a photograph. A JPG of a logo or an icon converts far better than a JPG of a photo.",
+      },
+      {
+        q: "Can a multicolor JPG be converted into separate SVG shapes?",
+        a: "Yes, when the colours are flat. In our test, a five-colour drawing saved as a JPG gave five shapes, one per colour, with the right preset. The shapes are stacked on top of each other, so lower colours may need hollowing out before vinyl cutting.",
       },
       {
         q: "Does converting a JPG to SVG improve its quality?",

@@ -201,6 +201,25 @@ export const seoFrDrafts: Draft[] = [
         type: "p",
         text: "Dans la pratique, le JPG est souvent le seul fichier disponible : un logo reçu par mail, enregistré depuis un site, photographié sur un document. Le convertir en SVG demande un peu de méthode. Cet article explique pourquoi le JPG pose problème, comment le préparer, quels réglages adopter et comment vérifier que le résultat est exploitable pour l'impression ou la découpe.",
       },
+      { type: "h2", text: "Quels JPG peuvent donner un SVG utilisable ?" },
+      {
+        type: "p",
+        text: "Tous les JPG peuvent être convertis, mais tous ne donnent pas un SVG utilisable. Les logos, les icônes et les dessins en aplats sont de bons candidats. Les photos, non. Pour donner des chiffres, nous avons passé un dessin de cinq couleurs et trois photos dans le moteur de VectorPop.",
+      },
+      { type: "h3", text: "Peut-on convertir un JPG multicolore en formes SVG séparées ?" },
+      {
+        type: "p",
+        text: "Oui, si les couleurs sont en aplats. Notre dessin de test, de 800 pixels, avait cinq couleurs ; une fois enregistré en JPG, il contenait 13 993 nuances différentes, à cause des bords lissés et de la compression. Avec le préréglage « Logo couleur détaillé », le SVG contient cinq formes, une par couleur. Avec « Logo plat (couleur) », la même image donne 16 formes en 9 couleurs. Essayez les deux et comparez les aperçus.",
+      },
+      {
+        type: "p",
+        text: "Un point à connaître avant la découpe : ces formes sont des objets séparés, mais elles sont empilées, et non emboîtées comme un puzzle. Dans notre test, le fond blanc couvre toute l'image et le disque bleu continue sous les autres couleurs. Pour un écran ou une impression, cela ne pose pas de problème. Pour du vinyle en plusieurs couches, il faudra peut-être évider les couleurs du dessous dans Inkscape, comme expliqué dans [nettoyer un vecteur avant la découpe vinyle](/vectofix/blog/nettoyer-un-vecteur-avant-la-decoupe-vinyle).",
+      },
+      { type: "h3", text: "Peut-on convertir une photo JPG en SVG détaillé ?" },
+      {
+        type: "p",
+        text: "Techniquement oui, mais le résultat est une image stylisée, faite de taches de couleur, et le fichier est lourd. Nos trois photos, réduites à 1 000 pixels au maximum, ont donné des SVG environ 10 à 16 fois plus lourds que le JPG. L'une d'elles est passée de 67 Ko à 1 072 Ko, avec 1 185 formes. Gardez le JPG si vous voulez une photo fidèle ; ne la vectorisez que pour un effet d'affiche, ou détourez d'abord une silhouette.",
+      },
       { type: "h2", text: "Pourquoi le JPG est-il plus difficile à vectoriser qu'un PNG ?" },
       {
         type: "p",
@@ -344,6 +363,10 @@ export const seoFrDrafts: Draft[] = [
       {
         q: "Pourquoi un JPG est-il plus difficile à vectoriser qu'un PNG ?",
         a: "La compression JPG ajoute des artefacts autour des bords et floute les couleurs. Un outil de vectorisation les traite comme de vraies formes : le résultat peut donc paraître bruité sans préparation de l'image ni ajustement des réglages.",
+      },
+      {
+        q: "Peut-on convertir un JPG multicolore en formes SVG séparées ?",
+        a: "Oui, quand les couleurs sont en aplats. Dans notre test, un dessin de cinq couleurs enregistré en JPG a donné cinq formes, une par couleur, avec le bon préréglage. Ces formes sont empilées : il faut parfois évider les couleurs du dessous avant une découpe vinyle.",
       },
       {
         q: "Peut-on convertir une photo enregistrée en JPG en SVG propre ?",
