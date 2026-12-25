@@ -996,6 +996,22 @@ export const seoFrDrafts: Draft[] = [
       },
       {
         type: "h2",
+        text: "Peut-on convertir un PNG en SVG avec Photoshop ?"
+      },
+      {
+        type: "p",
+        text: "Pas vraiment. Photoshop travaille sur des pixels, et son export ne redessine pas votre image en tracés. Un PNG réenregistré en SVG contient toujours une image en pixels : l'extension change, mais le logo reste flou quand on l'agrandit. C'est ce que rappellent aussi les experts de la [communauté Adobe](https://community.adobe.com/questions-712/photoshop-2024-convert-png-to-svg-1165203)."
+      },
+      {
+        type: "p",
+        text: "De plus, le format SVG a été retiré de la fenêtre « Exporter sous » avec Photoshop 22.5, en août 2021. Une option des préférences permettait de retrouver l'ancien export, mais les [témoignages d'utilisateurs](https://community.adobe.com/questions-712/p-how-to-export-to-svg-from-photoshop-1126771) se contredisent : elle marche encore chez certains, elle a disparu chez d'autres. Même quand elle est là, elle n'est utile que pour des formes ou des textes déjà vectoriels, pas pour un PNG."
+      },
+      {
+        type: "p",
+        text: "Photoshop garde un rôle avant la conversion : recadrer, nettoyer le fond, renforcer le contraste. Enregistrez ensuite l'image en PNG, puis passez-la dans un outil qui trace réellement les contours : Illustrator si vous l'avez déjà, Inkscape gratuitement, ou VectorPop. Pour un logo, suivez notre article [convertir un logo PNG en SVG](/blog/convertir-logo-png-en-svg)."
+      },
+      {
+        type: "h2",
         text: "Quels critères pour décider ?"
       },
       {
@@ -1085,6 +1101,10 @@ export const seoFrDrafts: Draft[] = [
       {
         q: "Un convertisseur PNG vers SVG en ligne est-il sûr ?",
         a: "Pour un fichier sans enjeu, oui dans la plupart des cas. Pour un fichier sensible, lisez la politique de confidentialité ou testez si le traitement se fait dans le navigateur en coupant la connexion après le chargement de la page."
+      },
+      {
+        q: "Photoshop peut-il convertir un PNG en SVG ?",
+        a: "Non, pas en vrai vectoriel. Photoshop ne trace pas les contours : un PNG réenregistré en SVG reste une image en pixels. Le SVG a aussi été retiré de « Exporter sous » en août 2021. Préparez l'image dans Photoshop si besoin, puis vectorisez-la avec Illustrator, Inkscape ou VectorPop."
       },
       {
         q: "Peut-on vectoriser un PNG sans Illustrator ?",
