@@ -134,7 +134,7 @@ export const Route = createFileRoute("/vectofix/decoupe-laser-cricut")({
 });
 
 const MS_STORE_URL = "https://apps.microsoft.com/detail/9NR382QJ8SBK?mode=direct";
-const DOWNLOAD_EXE = "https://github.com/WgeorgeAssistantIA/vectofix-downloads/releases/download/v1.0.3/VectoFix-Setup-1.0.3.exe";
+const DOWNLOAD_EXE = "https://github.com/WgeorgeAssistantIA/vectofix-downloads/releases/download/v1.0.4/VectoFix-Setup-1.0.4.exe";
 
 function VectofixDecoupeLaserCricut() {
   const [lang, setLang] = useState<Lang>("fr");
