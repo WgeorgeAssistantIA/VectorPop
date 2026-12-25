@@ -277,7 +277,7 @@ function VectofixSvgAudit() {
     reader.onload = (e) => {
       const content = e.target?.result as string;
       if (content) {
-        track("vectofix_svg_analyzed", { fileName: file.name, fileSize: file.size });
+        track("vectofix_svg_analyzed");
         const res = parseSvgContent(content, file.name, file.size);
         setStats(res);
       }
@@ -323,7 +323,7 @@ function VectofixSvgAudit() {
       alertOpen: "Alerte : Tracés ouverts détectés ! La machine de découpe ne pourra pas fermer la coupe de votre pièce et LightBurn refusera le remplissage.",
       alertDensity: "Trop de nœuds : La tête laser va saccader et ralentir, provoquant des traces de surchauffe ou de brûlure sur les angles.",
       ctaBoxTitle: "Besoin de réparer et lisser ce fichier SVG pour votre atelier ?",
-      ctaBoxDesc: "VectoFix élimine les nœuds parasites, ferme les tracés et supprime les micro-artefacts au pinceau de précision ou en 1 clic hors ligne sur Windows.",
+      ctaBoxDesc: "VectoFix retrace votre SVG à partir de son image : moins de nœuds, des contours à reprendre au pinceau et moins de micro-taches, hors ligne sur Windows. Il ne ferme pas les tracés ouverts de votre fichier : faites-le dans LightBurn ou Inkscape.",
       ctaStore: "Installer VectoFix (Windows)",
       ctaExe: "Télécharger l'installateur direct (.exe)",
       ctaLanding: "En savoir plus : Guide Découpe Laser & Cricut",
@@ -353,7 +353,7 @@ function VectofixSvgAudit() {
       alertOpen: "Alert: Open paths detected! Your cutting machine will not close cutouts properly and LightBurn cannot fill open contours.",
       alertDensity: "High Node Density: Laser head will stutter and decelerate, causing burns and over-charred corners on wood or acrylic.",
       ctaBoxTitle: "Need to clean and simplify this SVG for production?",
-      ctaBoxDesc: "VectoFix reduces excess nodes, smooths jagged vector lines, and cleans up raster vectorization drift with surgical precision brushes offline on Windows.",
+      ctaBoxDesc: "VectoFix traces your SVG again from its image: fewer nodes, outlines you can repaint with a brush and fewer specks, offline on Windows. It does not close the open paths in your file: do that in LightBurn or Inkscape.",
       ctaStore: "Install VectoFix (Windows)",
       ctaExe: "Download direct installer (.exe)",
       ctaLanding: "Learn more: Laser Cutting & Cricut Guide",

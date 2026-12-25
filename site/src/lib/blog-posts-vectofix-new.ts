@@ -607,7 +607,7 @@ export const vectofixNewPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Yes. VectoFix accepts any raster source image (PNG, JPEG, WebP) alongside an existing SVG file. It will overlay the SVG, calculate the damage heatmap against your source bitmap, and allow you to repair and re-export the file with full fidelity.",
+        text: "Yes, but not by editing the original paths. When you open an SVG, VectoFix turns it into an image, then traces it again. You can then check the damage map, repaint weak areas with the brush and export a new SVG. The original nodes, layers and object names are not kept. You cannot load a source image and an existing SVG together: if you still have the original image, start from it, because the result will be more faithful.",
       },
       {
         type: "h3",
@@ -1221,7 +1221,7 @@ export const vectofixNewPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Absolument. VectoFix vous permet de charger une image matricielle (PNG, JPEG, WebP) et d'y associer un fichier SVG existant provenant de n'importe quel autre convertisseur. Il affichera la carte des écarts correspondante et vous permettra de corriger les zones défaillantes avant de ré-exporter.",
+        text: "Oui, mais sans modifier les tracés d'origine. Quand vous ouvrez un SVG, VectoFix le transforme en image, puis le vectorise à nouveau. Vous pouvez ensuite consulter la carte des écarts, reprendre les zones faibles au pinceau et exporter un nouveau SVG. Les nœuds, les calques et les noms d'objets d'origine ne sont pas conservés. On ne peut pas charger une image source et un SVG existant ensemble : si vous avez encore l'image d'origine, partez d'elle, le résultat sera plus fidèle.",
       },
       {
         type: "h3",
