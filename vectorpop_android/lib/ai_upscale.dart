@@ -29,6 +29,9 @@ class AiUpscale {
   /// visuel -- meme garde-fou que le desktop (ai_upscale.py).
   static const maxSideOut = 4800;
 
+  /// Plus grand cote accepte en entree.
+  static const maxSideIn = maxSideOut ~/ 4;
+
   static Future<File> _weightsFile() async {
     final dir = await aiModelsDir();
     return File('${dir.path}/$_fileName');

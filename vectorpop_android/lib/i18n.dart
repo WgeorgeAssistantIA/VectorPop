@@ -175,6 +175,10 @@ class L10n {
   String get aiUpscaleHelp => _tr('ai_upscale_help');
   String get aiDetourage => _tr('ai_detourage');
   String get aiDetourageHelp => _tr('ai_detourage_help');
+  String get aiTrialBadge => _tr('ai_trial_badge');
+  String get aiTrialUsed => _tr('ai_trial_used');
+  String aiImageTooLarge(int max) => _tr('ai_image_too_large', {'max': '$max'});
+  String get aiSlowHint => _tr('ai_slow_hint');
   String get aiComingSoon => _tr('ai_coming_soon');
   String get aiDownloadTitle => _tr('ai_download_title');
   String aiDownloadBody(String sizeMb) => _tr('ai_download_body', {'sizeMb': sizeMb});
@@ -188,6 +192,8 @@ class L10n {
   // Onboarding & Modèles Démo
   String get onboardingWelcomeTitle => _tr('onboarding_welcome_title');
   String get onboardingWelcomeDesc => _tr('onboarding_welcome_desc');
+  String get onboardingBadgeZoom => _tr('onboarding_badge_zoom');
+  String get onboardingBadgeAi => _tr('onboarding_badge_ai');
   String get onboardingHowTitle => _tr('onboarding_how_title');
   String get onboardingHowDesc => _tr('onboarding_how_desc');
   String get onboardingBitmapLabel => _tr('onboarding_bitmap_label');
@@ -233,6 +239,9 @@ class L10n {
   String get close => _tr('close');
   String get openFile => _tr('open_file');
   String get share => _tr('share');
+  String get saveFile => _tr('save_file');
+  String get exportSaved => _tr('export_saved');
+  String get exportSaveFailed => _tr('export_save_failed');
   String get exportSuccessTitle => _tr('export_success_title');
   String get exportSuccessBody => _tr('export_success_body');
   String get menuLanguage => _tr('menu_language');

@@ -7,11 +7,62 @@ import 'package:image/image.dart' as img;
 /// image and clean it up before vtracer traces it: fewer, cleaner color
 /// layers means fewer, cleaner SVG paths.
 class ColorCleanup {
-  /// Reduces to [numColors] colors — mirrors
-  /// `rgb.quantize(colors=n, method=Image.MEDIANCUT)`.
+  /// Reduces to at most [numColors] colors: the color space is split
+  /// repeatedly where the spread is largest, and each region takes its mean
+  /// color (same family as the desktop's `Image.MEDIANCUT`).
+  ///
+  /// Do NOT go back to `img.quantize(method: octree)`: it maps rare shades to
+  /// black, which covered every JPEG source in black blotches (fixed 2.2.0).
   static img.Image quantize(img.Image src, int numColors) {
     final n = numColors.clamp(2, 256);
-    return img.quantize(src, numberOfColors: n, method: img.QuantizeMethod.octree);
+    final image = src.convert(numChannels: 4);
+
+    // Histogram on 5 bits per channel, with exact sums for exact means.
+    const size = 1 << 15;
+    final count = List<int>.filled(size, 0);
+    final sumR = List<int>.filled(size, 0);
+    final sumG = List<int>.filled(size, 0);
+    final sumB = List<int>.filled(size, 0);
+    int bucketOf(img.Pixel p) =>
+        ((p.r.toInt() >> 3) << 10) | ((p.g.toInt() >> 3) << 5) | (p.b.toInt() >> 3);
+    for (final p in image) {
+      if (p.a == 0) continue; // invisible: must not influence the palette
+      final k = bucketOf(p);
+      count[k]++;
+      sumR[k] += p.r.toInt();
+      sumG[k] += p.g.toInt();
+      sumB[k] += p.b.toInt();
+    }
+    final used = [for (var k = 0; k < size; k++) if (count[k] > 0) k];
+    if (used.isEmpty) return image;
+
+    final boxes = [_ColorBox(used, count, sumR, sumG, sumB)];
+    while (boxes.length < n) {
+      var worst = 0;
+      for (var i = 1; i < boxes.length; i++) {
+        if (boxes[i].spread > boxes[worst].spread) worst = i;
+      }
+      final halves = boxes[worst].split();
+      if (halves == null) break;
+      boxes[worst] = halves.$1;
+      boxes.add(halves.$2);
+    }
+
+    // Fully transparent pixels fall back to the first region's color.
+    final lookup = List<int>.filled(size, boxes.first.color);
+    for (final box in boxes) {
+      for (final k in box.buckets) {
+        lookup[k] = box.color;
+      }
+    }
+    for (final p in image) {
+      final c = lookup[bucketOf(p)];
+      p
+        ..r = (c >> 16) & 0xFF
+        ..g = (c >> 8) & 0xFF
+        ..b = c & 0xFF;
+    }
+    return image;
   }
 
   /// Merges perceptually-close colors into one, keeping the most frequent
@@ -324,5 +375,65 @@ class ColorCleanup {
       }
     }
     return out;
+  }
+}
+
+/// A region of the color histogram, used by [ColorCleanup.quantize].
+class _ColorBox {
+  final List<int> buckets;
+  final List<int> count, sumR, sumG, sumB;
+
+  /// Mean color, packed as 0xRRGGBB.
+  late final int color;
+
+  /// Pixel-weighted squared spread along [_axis], the widest channel.
+  late final double spread;
+  late final int _axis;
+  late final double _mean;
+
+  _ColorBox(this.buckets, this.count, this.sumR, this.sumG, this.sumB) {
+    final sums = [sumR, sumG, sumB];
+    var total = 0;
+    for (final k in buckets) {
+      total += count[k];
+    }
+    var packed = 0, bestAxis = 0;
+    var best = -1.0, bestMean = 0.0;
+    for (var axis = 0; axis < 3; axis++) {
+      var sum = 0;
+      for (final k in buckets) {
+        sum += sums[axis][k];
+      }
+      final mean = sum / total;
+      packed = (packed << 8) | mean.round();
+      var spreadSum = 0.0;
+      for (final k in buckets) {
+        final d = sums[axis][k] / count[k] - mean;
+        spreadSum += count[k] * d * d;
+      }
+      if (spreadSum > best) {
+        best = spreadSum;
+        bestAxis = axis;
+        bestMean = mean;
+      }
+    }
+    color = packed;
+    spread = buckets.length < 2 ? 0 : best;
+    _axis = bestAxis;
+    _mean = bestMean;
+  }
+
+  (_ColorBox, _ColorBox)? split() {
+    if (spread <= 0) return null;
+    final sums = [sumR, sumG, sumB][_axis];
+    final low = <int>[], high = <int>[];
+    for (final k in buckets) {
+      (sums[k] / count[k] <= _mean ? low : high).add(k);
+    }
+    if (low.isEmpty || high.isEmpty) return null;
+    return (
+      _ColorBox(low, count, sumR, sumG, sumB),
+      _ColorBox(high, count, sumR, sumG, sumB),
+    );
   }
 }

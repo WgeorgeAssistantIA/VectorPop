@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'dart:typed_data' show Uint8List;
 import 'dart:ui' as ui;
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart' show RootIsolateToken, BackgroundIsolateBinaryMessenger, rootBundle;
@@ -437,6 +438,11 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
   Timer? _debounce;
   final _license = LicenseManager();
   final _usage = UsageTracker();
+  final _aiTrial = AiTrial();
+  /// Image sur laquelle chaque essai IA a ete utilise : l'IA reste active sur
+  /// cette image pour pouvoir retoucher les reglages sans perdre l'essai.
+  final Map<AiFeature, img.Image> _aiTrialImage = {};
+  bool _panelExpanded = true;
   final ScrollController _controlsScrollController = ScrollController();
   final TransformationController _transformationController = TransformationController();
   bool _isZoomed = false;
@@ -493,8 +499,10 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
     _license.onChanged = () {
       if (mounted) setState(() {});
     };
-    await _license.load();
+    // Avant la licence : Google Play peut mettre du temps a repondre.
     await _usage.load();
+    await _aiTrial.load();
+    await _license.load();
     final upAvailable = await AiUpscale.isAvailable();
     final detAvailable = await AiDetourage.isAvailable();
     if (!mounted) return;
@@ -552,6 +560,8 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
           _svg = null;
           _error = null;
           _showAfter = false; // Show the original image first
+          _panelExpanded = true;
+          _disableLockedAi();
         });
       }
     } catch (e) {
@@ -616,6 +626,8 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
         _error = null;
         _showAfter = false;
         _busy = false;
+        _panelExpanded = false;
+        _disableLockedAi();
       });
 
       _scheduleVectorize(immediate: true);
@@ -699,6 +711,12 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
   Future<void> _vectorize() async {
     final decoded = _decoded;
     if (decoded == null) return;
+    if (_settings.aiUpscale && _tooLargeForUpscale(decoded)) {
+      setState(() => _settings.aiUpscale = false);
+      _showSnack(t.aiImageTooLarge(AiUpscale.maxSideIn));
+    }
+    final aiUpscaleRan = _settings.aiUpscale && _aiUpscaleAvailable;
+    final aiDetourageRan = _settings.aiDetourage && _aiDetourageAvailable;
     setState(() {
       _busy = true;
       _error = null;
@@ -722,10 +740,9 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
       // suivantes (fond, seuillage, contraste...) travaillent alors sur une
       // image deja nettoyee/agrandie.
       final rootIsolateToken = RootIsolateToken.instance!;
-      if (_settings.aiUpscale && _aiUpscaleAvailable) {
+      if (aiUpscaleRan) {
         working = await _runAiUpscaleIsolate(working, rootIsolateToken);
       }
-      final aiDetourageRan = _settings.aiDetourage && _aiDetourageAvailable;
       if (aiDetourageRan) {
         working = await _runAiDetourageIsolate(working, rootIsolateToken);
       }
@@ -756,9 +773,17 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
       );
       if (!mounted) return;
       setState(() {
+        // Premier resultat pour cette image : on replie les reglages pour
+        // laisser la place a l'apercu. Ensuite, le choix de l'utilisateur
+        // est respecte.
+        if (_svg == null) _panelExpanded = false;
         _svg = svg;
         _showAfter = true; // Auto-switch to the result view
       });
+      await _consumeAiTrials(decoded, [
+        if (aiUpscaleRan) AiFeature.upscale,
+        if (aiDetourageRan) AiFeature.detourage,
+      ]);
     } catch (e) {
       AnalyticsService.instance.trackVectorizeFailed('$e');
       if (!mounted) return;
@@ -766,6 +791,57 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  bool _tooLargeForUpscale(img.Image image) =>
+      image.width > AiUpscale.maxSideIn || image.height > AiUpscale.maxSideIn;
+
+  bool _canUseAi(AiFeature f) =>
+      _license.isPro() ||
+      _aiTrial.isAvailable(f) ||
+      (_decoded != null && identical(_aiTrialImage[f], _decoded));
+
+  /// Nouvelle image : coupe les options IA dont l'essai est deja utilise.
+  void _disableLockedAi() {
+    if (!_canUseAi(AiFeature.upscale)) _settings.aiUpscale = false;
+    if (!_canUseAi(AiFeature.detourage)) _settings.aiDetourage = false;
+  }
+
+  Future<void> _consumeAiTrials(img.Image image, List<AiFeature> ran) async {
+    if (_license.isPro()) return;
+    final used = ran.where(_aiTrial.isAvailable).toList();
+    if (used.isEmpty) return;
+    for (final f in used) {
+      _aiTrialImage[f] = image;
+      await _aiTrial.markUsed(f);
+      AnalyticsService.instance.trackAiTrialUsed(f.name);
+    }
+    if (!mounted) return;
+    setState(() {});
+    _showSnack(
+      t.aiTrialUsed,
+      action: SnackBarAction(
+        label: t.goPro,
+        onPressed: () => _showPaywall(source: 'ai_trial_used'),
+      ),
+    );
+  }
+
+  void _showSnack(
+    String message, {
+    SnackBarAction? action,
+    int seconds = 6,
+    bool replaceCurrent = true,
+  }) {
+    final messenger = ScaffoldMessenger.of(context);
+    if (replaceCurrent) messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(SnackBar(
+      content: Text(message),
+      action: action,
+      // Sinon Flutter garde affiche tout bandeau qui a un bouton.
+      persist: false,
+      duration: Duration(seconds: seconds),
+    ));
   }
 
   Future<void> _showExportSuccessDialog({
@@ -782,24 +858,18 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
         lang: widget.lang,
         onDiscoverPro: () => _showPaywall(source: 'export_celebration'),
       );
-    } else if (total == 3 && !_license.isPro() && !_usage.isEarlyUser) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(t.lastFreeExportNotice),
-          action: SnackBarAction(
-            label: t.goPro,
-            onPressed: () => _showPaywall(source: 'last_free_export_snack'),
-          ),
-          duration: const Duration(seconds: 5),
-        ),
-      );
     }
 
     if (!mounted) return;
+    var saved = false;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     await showModalBottomSheet<void>(
       context: context,
+      // Un appui a cote ferait perdre le fichier et un export gratuit.
+      isDismissible: false,
+      enableDrag: false,
+      isScrollControlled: true,
       backgroundColor: isDark ? const Color(0xFF1E1834) : Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -847,6 +917,31 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Brand.accent1,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () async {
+                    // Annulation ou echec : la fenetre reste ouverte.
+                    if (!await _saveExport(file)) return;
+                    saved = true;
+                    if (ctx.mounted) Navigator.pop(ctx);
+                    if (shouldAskReview) {
+                      ReviewService.instance.requestReview();
+                    }
+                  },
+                  icon: const Icon(Icons.save_alt_rounded, size: 20),
+                  label: Text(t.saveFile),
+                ),
+              ),
+              const SizedBox(height: 8),
               Row(
                 children: [
                   Expanded(
@@ -893,9 +988,8 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: Brand.accent1,
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -919,6 +1013,63 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
         ),
       ),
     );
+
+    // Les bandeaux passent apres la fenetre, qui les cachait.
+    if (!mounted) return;
+    if (saved) _showSnack(t.exportSaved, seconds: 3);
+    if (total == 3 && !_license.isPro() && !_usage.isEarlyUser) {
+      _showSnack(
+        t.lastFreeExportNotice,
+        replaceCurrent: false,
+        action: SnackBarAction(
+          label: t.goPro,
+          onPressed: () => _showPaywall(source: 'last_free_export_snack'),
+        ),
+      );
+    }
+  }
+
+  /// Copie l'export dans un dossier choisi par l'utilisateur (fenetre Android
+  /// « enregistrer sous », aucune permission). Faux si annule ou en echec.
+  Future<bool> _saveExport(File file) async {
+    final format = file.path.split('.').last;
+    // Nom unique : en cas de doublon, certains Android ajoutent « (1) » apres
+    // l'extension, et le fichier ne s'ouvre plus.
+    final stamp = DateTime.now()
+        .toIso8601String()
+        .split('.')
+        .first
+        .replaceAll(RegExp('[-:]'), '')
+        .replaceAll('T', '-');
+    final name = 'vectorpop-$stamp.$format';
+    try {
+      final path = await FilePicker.platform.saveFile(
+        fileName: name,
+        type: FileType.custom,
+        allowedExtensions: [format],
+        bytes: await file.readAsBytes(),
+      );
+      if (path == null) return false;
+      AnalyticsService.instance.trackExportSaved(format);
+      return true;
+    } catch (e) {
+      debugPrint('saveExport error: $e');
+      if (mounted) {
+        await showDialog<void>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            content: Text(t.exportSaveFailed),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(t.close),
+              ),
+            ],
+          ),
+        );
+      }
+      return false;
+    }
   }
 
   Future<void> _exportSvg() async {
@@ -1136,6 +1287,7 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
       builder: (context) => _AiDownloadDialog(
         title: t.aiDownloading,
         cancelLabel: t.aiDownloadCancel,
+        unit: t.isFr ? 'Mo' : 'MB',
         download: download,
       ),
     );
@@ -1143,8 +1295,13 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
   }
 
   Future<void> _onToggleAiUpscale(bool v) async {
-    if (!_license.isPro()) {
+    if (v && !_canUseAi(AiFeature.upscale)) {
       _showPaywall(source: 'toggle_ai_upscale');
+      return;
+    }
+    final image = _decoded;
+    if (v && image != null && _tooLargeForUpscale(image)) {
+      _showSnack(t.aiImageTooLarge(AiUpscale.maxSideIn));
       return;
     }
     if (v && !_aiUpscaleAvailable) {
@@ -1157,11 +1314,14 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
       if (!ok || !mounted) return;
       setState(() => _aiUpscaleAvailable = true);
     }
+    if (v && !_license.isPro() && _aiTrial.isAvailable(AiFeature.upscale)) {
+      AnalyticsService.instance.trackAiTrialEnabled(AiFeature.upscale.name);
+    }
     _update(() => _settings.aiUpscale = v, immediate: true);
   }
 
   Future<void> _onToggleAiDetourage(bool v) async {
-    if (!_license.isPro()) {
+    if (v && !_canUseAi(AiFeature.detourage)) {
       _showPaywall(source: 'toggle_ai_detourage');
       return;
     }
@@ -1174,6 +1334,9 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
       );
       if (!ok || !mounted) return;
       setState(() => _aiDetourageAvailable = true);
+    }
+    if (v && !_license.isPro() && _aiTrial.isAvailable(AiFeature.detourage)) {
+      AnalyticsService.instance.trackAiTrialEnabled(AiFeature.detourage.name);
     }
     _update(() => _settings.aiDetourage = v, immediate: true);
   }
@@ -1199,8 +1362,14 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
     return Scaffold(
       appBar: AppBar(
         title: ShaderMask(
-          shaderCallback: (bounds) => Brand.gradient.createShader(bounds),
-          child: const Text('VectorPop', style: TextStyle(color: Colors.white)),
+          // Le degrade est directionnel : sans textDirection, le dessin echoue
+          // et le titre reste invisible.
+          shaderCallback: (bounds) => Brand.gradient
+              .createShader(bounds, textDirection: Directionality.of(context)),
+          child: const FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text('VectorPop', style: TextStyle(color: Colors.white)),
+          ),
         ),
         actions: [
           _buildProBadge(),
@@ -1253,37 +1422,23 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
             ),
           ),
           IconButton(
-            tooltip: t.aiReportIssue,
-            onPressed: _reportAiIssue,
-            icon: const Icon(Icons.flag_outlined),
-          ),
-          IconButton(
             tooltip: t.helpDialogTitle,
             onPressed: _showHelpDialog,
             icon: const Icon(Icons.help_outline),
           ),
-          IconButton(
-            tooltip: t.demoSamplesAction,
-            onPressed: _showDemoSamplesSheet,
-            icon: const Icon(Icons.collections_bookmark_outlined),
+          // Regroupees : la barre debordait sur les telephones de 360 dp.
+          PopupMenuButton<VoidCallback>(
+            onSelected: (action) => action(),
+            itemBuilder: (_) => [
+              _menuItem(Icons.collections_bookmark_outlined, t.demoSamplesAction, _showDemoSamplesSheet),
+              _menuItem(
+                isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                isDark ? t.lightMode : t.darkMode,
+                widget.onToggleTheme,
+              ),
+              _menuItem(Icons.flag_outlined, t.aiReportIssue, _reportAiIssue),
+            ],
           ),
-          IconButton(
-            tooltip: isDark ? t.lightMode : t.darkMode,
-            onPressed: widget.onToggleTheme,
-            icon: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
-          ),
-          if (_sourceFile != null)
-            IconButton(
-              tooltip: t.newImage,
-              onPressed: _busy ? null : _pickImage,
-              icon: const Icon(Icons.add_photo_alternate_outlined),
-            ),
-          IconButton(
-            tooltip: t.exportTitle,
-            onPressed: _svg == null ? null : _showExportDialog,
-            icon: const Icon(Icons.ios_share),
-          ),
-          const SizedBox(width: 8),
         ],
       ),
       body: SafeArea(
@@ -1309,8 +1464,16 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
             }
             return Column(
               children: [
-                Expanded(child: Padding(padding: const EdgeInsets.all(16), child: preview)),
-                SizedBox(height: 320, child: Material(elevation: 1, child: controls)),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+                    child: preview,
+                  ),
+                ),
+                // Sans image, l'accueil occupe tout l'ecran : il a deja son
+                // bouton « choisir une image ».
+                if (_sourceFile != null)
+                  _buildPortraitPanel(controls, constraints.maxHeight),
               ],
             );
           },
@@ -1318,6 +1481,82 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
       ),
     );
   }
+
+  /// Reglages en portrait : une barre toujours visible, et le panneau complet
+  /// qui se replie pour laisser la place a l'apercu.
+  Widget _buildPortraitPanel(Widget controls, double availableHeight) {
+    final scheme = Theme.of(context).colorScheme;
+    final panelHeight = (availableHeight * 0.45).clamp(180.0, 320.0);
+    return Material(
+      elevation: 1,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: InkWell(
+                  onTap: () => setState(() => _panelExpanded = !_panelExpanded),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.tune, size: 20, color: Brand.accent1),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            t.settings,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(
+                          _panelExpanded ? Icons.expand_more : Icons.expand_less,
+                          size: 20,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (!_panelExpanded)
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: TextButton.icon(
+                      onPressed: _busy ? null : _pickImage,
+                      icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
+                      label: Text(t.newImage, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          // Offstage (et non une hauteur 0) : garde l'etat des sections sans
+          // jamais peindre le ShaderMask du panneau sur une surface vide.
+          Offstage(
+            offstage: !_panelExpanded,
+            child: SizedBox(height: panelHeight, child: controls),
+          ),
+        ],
+      ),
+    );
+  }
+
+  PopupMenuItem<VoidCallback> _menuItem(IconData icon, String label, VoidCallback action) =>
+      PopupMenuItem(
+        value: action,
+        child: Row(
+          children: [
+            Icon(icon, size: 20),
+            const SizedBox(width: 12),
+            Flexible(child: Text(label)),
+          ],
+        ),
+      );
 
   void _applyRecipe(void Function(_Settings s) apply) {
     setState(() {
@@ -1698,40 +1937,48 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         if (_error != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(_error!, style: const TextStyle(color: Colors.red)),
           ),
         if (_sourceFile != null)
-          Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            runSpacing: 8,
+          Row(
             children: [
-              OutlinedButton.icon(
-                onPressed: _busy ? null : _pickImage,
-                icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
-                label: Text(t.newImage),
+              Expanded(
+                child: SegmentedButton<bool>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(
+                      value: false,
+                      label: Text(t.before, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
+                    ButtonSegment(
+                      value: true,
+                      label: Text(t.after, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
+                  ],
+                  selected: {_showAfter},
+                  onSelectionChanged: (s) => setState(() => _showAfter = s.first),
+                ),
               ),
-              SegmentedButton<bool>(
-                segments: [
-                  ButtonSegment(
-                      value: false, label: Text(t.before), icon: const Icon(Icons.image_outlined)),
-                  ButtonSegment(
-                      value: true, label: Text(t.after), icon: const Icon(Icons.auto_awesome)),
-                ],
-                selected: {_showAfter},
-                onSelectionChanged: (s) => setState(() => _showAfter = s.first),
-              ),
-              FilledButton.tonalIcon(
+              const SizedBox(width: 8),
+              FilledButton.icon(
                 onPressed: _svg == null ? null : _showExportDialog,
                 icon: const Icon(Icons.ios_share, size: 18),
                 label: Text(t.exportTitle),
               ),
             ],
+          ),
+        if (_busy && (_settings.aiUpscale || _settings.aiDetourage))
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              t.aiSlowHint,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12),
+            ),
           ),
         if (_sourceFile != null && _licenseLoaded && !_license.isPro())
           Padding(
@@ -1752,11 +1999,11 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
     final Widget content;
     if (_showAfter && _svg != null) {
       content = _CheckerBackground(
-        child: SvgPicture.string(_svg!, fit: BoxFit.contain),
+        child: SizedBox.expand(child: SvgPicture.string(_svg!, fit: BoxFit.contain)),
       );
     } else {
       content = _CheckerBackground(
-        child: Image.file(_sourceFile!, fit: BoxFit.contain),
+        child: SizedBox.expand(child: Image.file(_sourceFile!, fit: BoxFit.contain)),
       );
     }
 
@@ -2165,6 +2412,11 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
         ),
         _section(
           title: t.aiSection,
+          badge: !_license.isPro() &&
+                  (_aiTrial.isAvailable(AiFeature.upscale) ||
+                      _aiTrial.isAvailable(AiFeature.detourage))
+              ? _aiTrialPill()
+              : null,
           icon: Icons.auto_awesome_outlined,
           children: [
             SwitchListTile(
@@ -2173,11 +2425,7 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
               title: Row(
                 children: [
                   Expanded(child: Text(t.aiUpscale)),
-                  if (!_license.isPro())
-                    const Padding(
-                      padding: EdgeInsets.only(left: 4),
-                      child: Icon(Icons.lock_outline, size: 14),
-                    ),
+                  _aiAccessBadge(AiFeature.upscale),
                 ],
               ),
               subtitle: Text(t.aiUpscaleHelp, style: const TextStyle(fontSize: 11)),
@@ -2193,8 +2441,8 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
                   if (!AiDetourage.isPublished)
                     Text(t.aiComingSoon,
                         style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant))
-                  else if (!_license.isPro())
-                    const Icon(Icons.lock_outline, size: 14),
+                  else
+                    _aiAccessBadge(AiFeature.detourage),
                 ],
               ),
               subtitle: Text(t.aiDetourageHelp, style: const TextStyle(fontSize: 11)),
@@ -2209,6 +2457,30 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
     );
   }
 
+  /// Rien pour Pro, « 1 essai offert » tant qu'il reste, sinon un cadenas.
+  Widget _aiAccessBadge(AiFeature f) {
+    if (_license.isPro()) return const SizedBox.shrink();
+    if (_aiTrial.isAvailable(f)) return _aiTrialPill();
+    if (_canUseAi(f)) return const SizedBox.shrink();
+    return const Padding(
+      padding: EdgeInsetsDirectional.only(start: 4),
+      child: Icon(Icons.lock_outline, size: 14),
+    );
+  }
+
+  Widget _aiTrialPill() => Container(
+        margin: const EdgeInsetsDirectional.only(start: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: Brand.accent1,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Text(
+          t.aiTrialBadge,
+          style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Colors.white),
+        ),
+      );
+
   /// Collapsible settings group — progressive disclosure like the desktop
   /// app's grouped panels, so the panel isn't a wall of sliders by default.
   Widget _section({
@@ -2216,6 +2488,7 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
     required IconData icon,
     required List<Widget> children,
     bool initiallyExpanded = false,
+    Widget? badge,
   }) {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -2230,7 +2503,15 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
           tilePadding: const EdgeInsets.symmetric(horizontal: 12),
           childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
           leading: Icon(icon, size: 19, color: Brand.accent1),
-          title: Text(title, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
+          title: Row(
+            children: [
+              Flexible(
+                child: Text(title,
+                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
+              ),
+              ?badge,
+            ],
+          ),
           children: children,
         ),
       ),
@@ -2358,6 +2639,7 @@ class _VectorizeScreenState extends State<VectorizeScreen> with WidgetsBindingOb
 class _AiDownloadDialog extends StatefulWidget {
   final String title;
   final String cancelLabel;
+  final String unit;
   final Future<void> Function({
     required void Function(int done, int total) progress,
     required bool Function() shouldCancel,
@@ -2366,6 +2648,7 @@ class _AiDownloadDialog extends StatefulWidget {
   const _AiDownloadDialog({
     required this.title,
     required this.cancelLabel,
+    required this.unit,
     required this.download,
   });
 
@@ -2419,7 +2702,7 @@ class _AiDownloadDialogState extends State<_AiDownloadDialog> {
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
                       '${(_done / 1048576).toStringAsFixed(1)} / '
-                      '${(_total / 1048576).toStringAsFixed(1)} Mo',
+                      '${(_total / 1048576).toStringAsFixed(1)} ${widget.unit}',
                       style: const TextStyle(fontSize: 11),
                     ),
                   ),
@@ -2449,7 +2732,7 @@ class _CheckerBackground extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       decoration: BoxDecoration(color: isDark ? const Color(0xFF20222C) : const Color(0xFFEDEDF3)),
-      child: Padding(padding: const EdgeInsets.all(12), child: child),
+      child: Padding(padding: const EdgeInsets.all(6), child: child),
     );
   }
 }
@@ -2490,7 +2773,7 @@ class _GradientSliderTrackShape extends RoundedRectSliderTrackShape {
         trackRect.top,
         trackRect.right,
         trackRect.bottom,
-      ));
+      ), textDirection: textDirection);
 
     final canvas = context.canvas;
     canvas.drawRRect(

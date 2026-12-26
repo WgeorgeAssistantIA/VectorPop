@@ -18,7 +18,8 @@ class AnalyticsService {
 
   /// Initialise le SDK PostHog
   Future<void> init() async {
-    if (_initialized) return;
+    // Pas de mesure en debug : les essais ne doivent pas fausser les chiffres.
+    if (_initialized || kDebugMode) return;
     try {
       final config = PostHogConfig(_apiKey);
       config.host = _host;
@@ -60,6 +61,7 @@ class AnalyticsService {
   Future<void> logEvent(String name, [Map<String, Object>? properties]) async {
     try {
       if (!_initialized) await init();
+      if (!_initialized) return;
       final props = <String, Object>{
         'app': _appName,
         if (_currentLang.isNotEmpty) 'lang': _currentLang,
@@ -237,6 +239,10 @@ class AnalyticsService {
 
   // ─── Exports ────────────────────────────────────────────────────────────────
 
+  /// Fichier reellement enregistre dans un dossier choisi par l'utilisateur.
+  void trackExportSaved(String format) =>
+      logEvent('export_saved', {'format': format});
+
   void trackExportSvg() => logEvent('export_svg');
 
   void trackExportPng(int resolutionPx) => logEvent('export_png', {
@@ -244,6 +250,14 @@ class AnalyticsService {
       });
 
   // ─── Monétisation & Paywall ─────────────────────────────────────────────────
+
+  /// Essai IA offert : active (`ai_trial_enabled`) puis consomme apres une
+  /// vectorisation reussie (`ai_trial_used`). `feature` : upscale | detourage.
+  void trackAiTrialEnabled(String feature) =>
+      logEvent('ai_trial_enabled', {'feature': feature});
+
+  void trackAiTrialUsed(String feature) =>
+      logEvent('ai_trial_used', {'feature': feature});
 
   void trackPaywallViewed(String triggerSource) => logEvent('paywall_viewed', {
         'source': triggerSource,

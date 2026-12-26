@@ -356,8 +356,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             alignment: WrapAlignment.center,
             children: [
               _featureBadge(Icons.check_circle_outline, 'SVG W3C Standard', isDark),
-              _featureBadge(Icons.all_inclusive, 'Zoom Infini', isDark),
-              _featureBadge(Icons.auto_awesome, 'Finitions IA Locales', isDark),
+              _featureBadge(Icons.all_inclusive, t.onboardingBadgeZoom, isDark),
+              _featureBadge(Icons.auto_awesome, t.onboardingBadgeAi, isDark),
             ],
           ),
         ],

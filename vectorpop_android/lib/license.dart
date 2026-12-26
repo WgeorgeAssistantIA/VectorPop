@@ -207,3 +207,29 @@ class UsageTracker {
     await prefs.setInt(_kCount, next);
   }
 }
+
+/// Features IA reservees a Pro, avec un essai offert chacune.
+enum AiFeature { upscale, detourage }
+
+/// Un essai offert par fonction IA. L'essai n'est marque comme utilise
+/// qu'apres une vectorisation reussie (voir `_vectorize` dans main.dart) :
+/// une erreur ou une annulation ne le consomme pas.
+class AiTrial {
+  static String _key(AiFeature f) => 'ai_trial_used_${f.name}';
+
+  SharedPreferences? _prefs;
+
+  Future<void> load() async {
+    _prefs ??= await SharedPreferences.getInstance();
+  }
+
+  /// Tant que les preferences ne sont pas chargees, l'essai est refuse.
+  bool isAvailable(AiFeature f) {
+    final prefs = _prefs;
+    return prefs != null && !(prefs.getBool(_key(f)) ?? false);
+  }
+
+  Future<void> markUsed(AiFeature f) async {
+    await _prefs?.setBool(_key(f), true);
+  }
+}
